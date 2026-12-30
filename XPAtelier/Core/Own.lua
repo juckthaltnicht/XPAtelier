@@ -4,6 +4,8 @@ local _, ns = ...
 
 local Own = { list = {}, by = {} }
 ns.Own = Own
+Own.USUAL = IsMacClient and IsMacClient() and "/Applications/World of Warcraft" or "C:\\Program Files (x86)\\World of Warcraft"
+local PAGE = "XPAtelier/Converter/XPAtelier-Converter.html"
 
 local function whole(v, low, high) return type(v) == "number" and v >= low and v <= high and v == math.floor(v) end
 
@@ -43,7 +45,30 @@ function Own:Load()
 		for _, g in ipairs(type(gifs) == "table" and gifs or {}) do add(s[1], "Interface\\AddOns\\" .. s[2] .. "\\", g) end
 	end
 	local folder = address(XPAtelierLibrary, "XPAtelier") or address(GifStrikeLibrary, "GifStrike")
-	self.converter = folder and folder .. "XPAtelier/Converter/XPAtelier-Converter.html"
+	self.converter = folder and folder .. PAGE
+end
+
+-- "C:\Games\World of Warcraft" as the start of a link. Any folder or file inside the game folder works too.
+function Own:Folder(text)
+	local s = text:gsub("^[%s\"]+", ""):gsub("[%s\"]+$", "")
+	if s:lower():match("^file:///") then
+		s = s:sub(9):gsub("%%(%x%x)", function(x) return string.char(tonumber(x, 16)) end)
+		if not s:match("^%a:") then s = "/" .. s end
+	end
+	s = s:gsub("\\", "/")
+	if #s > 300 or s:find("[%c|<>\"?*]") or not (s:match("^%a:/") or s:match("^/[^/]")) then return end
+	local game = s:lower():find("/_[a-z0-9]+_/") or s:lower():find("/_[a-z0-9]+_$") or s:lower():find("/interface/") or s:lower():find("/interface$")
+	s = (game and s:sub(1, game - 1) or s:gsub("/[^/]+%.[eE][xX][eE]$", "")):gsub("/+$", "")
+	return s
+end
+
+-- The link of the converter page. Until the page has written its own address, it is built from the
+-- folder the player entered, or from the folder the game is installed to unless you choose another one.
+function Own:Link()
+	if self.converter then return self.converter end
+	local s = self:Folder(ns.db.wowFolder) or self:Folder(self.USUAL)
+	s = s:gsub("[^%w%-%._~/:%(%)]", function(c) return ("%%%02X"):format(c:byte()) end)
+	return "file:///" .. s:gsub("^/", "") .. "/_forever_/Interface/AddOns/" .. PAGE
 end
 
 -- The picture of a GIF that is due now

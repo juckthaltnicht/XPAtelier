@@ -12,7 +12,7 @@ ns.Say = say
 -- Saved data
 --------------------------------------------------------------------------------
 
-local SETTINGS = { locked = true, guides = true, tooltip = true, hideGameBar = true, atMax = false, rateWindow = 0, resetReload = false, minimap = true, minimapAngle = 215 }
+local SETTINGS = { locked = true, guides = true, tooltip = true, hideGameBar = true, atMax = false, rateWindow = 0, resetReload = false, minimap = true, minimapAngle = 215, wowFolder = "" }
 
 local function number(v, default) return type(v) == "number" and v == v and v or default end
 

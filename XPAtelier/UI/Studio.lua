@@ -151,6 +151,11 @@ local function newPage()
 		end })
 		b:SetPoint("RIGHT")
 		e:HookScript("OnEditFocusLost", function() b.label:SetText(name or L.COPY) end)
+		return function(new)
+			address = new
+			e:SetText(new)
+			e:SetCursorPosition(0)
+		end
 	end
 
 	-- Pictures to choose from. o: items, columns, height, text(item), draw(tile, item) once,
@@ -433,8 +438,33 @@ end
 local purpose = "figL"
 function builders.own(page)
 	page:Header(L.OWN_HOW)
-	page:Note(ns.Own.converter and L.OWN_1 or L.OWN_1_FILE)
-	page:Link(ns.Own.converter or "Interface\\AddOns\\XPAtelier\\Converter\\XPAtelier-Converter.html")
+	page:Note(L.OWN_1)
+	local link = page:Link(ns.Own:Link())
+	if not ns.Own.converter then
+		page:Note(L.OWN_PATH)
+		local r = page:Row(42)
+		local edit = UI.Edit(r, INNER - 208)
+		edit:SetPoint("LEFT")
+		edit:SetMaxLetters(400)
+		edit:SetText(ns.db.wowFolder ~= "" and ns.db.wowFolder or ns.Own.USUAL)
+		edit:SetCursorPosition(0)
+		local result
+		local function use()
+			local folder = ns.Own:Folder(edit:GetText())
+			if folder then
+				ns.db.wowFolder = folder:match("^%a:") and folder:gsub("/", "\\") or folder
+				edit:SetText(ns.db.wowFolder)
+				edit:SetCursorPosition(0)
+				link(ns.Own:Link())
+			end
+			result:SetText(folder and L.OWN_PATH_OK or L.OWN_PATH_BAD)
+			result:SetTextColor(unpack(folder and C.accent or C.danger))
+			edit:ClearFocus()
+		end
+		edit:SetScript("OnEnterPressed", use)
+		UI.Button(r, { text = L.USE, width = 200, click = use }):SetPoint("RIGHT")
+		result = page:Note(" ")
+	end
 	page:Note(L.OWN_2)
 	page:Note(L.OWN_3)
 	page:Buttons({ { text = L.RELOAD, click = function() ReloadUI() end } })

@@ -163,6 +163,19 @@ test('own pictures: only good entries, also from GifStrike, and the address of t
   assert.equal(lua(w, 'return ns.Own.converter'), 'file:///C:/Games/World%20of%20Warcraft/_forever_/Interface/AddOns/XPAtelier/Converter/XPAtelier-Converter.html'); assert.equal(lua(up(), 'return ns.Own.converter'), undefined);
 });
 
+test('converter link: complete from the start, fits another folder, is remembered', () => {
+  const END = '/_forever_/Interface/AddOns/XPAtelier/Converter/XPAtelier-Converter.html', w = up(), C = require('../converter-core.js'); lua(w, 'ns.UI.Open("own")'); w.wait(0.2);
+  const fields = []; w.each(win(w), (f) => { if (f.kind === 'EditBox' && w.visible(f)) fields.push(f); }); const [link, e] = fields; assert.equal(fields.length, 2);
+  assert.equal(link.text, 'file:///C:/Program%20Files%20(x86)/World%20of%20Warcraft' + END); assert.ok(C.isConverterLink(link.text));
+  for (const p of ['D:\\My Games\\WoW', ' "D:\\My Games\\WoW\\" ', 'D:/My Games/WoW/_forever_', 'D:\\My Games\\WoW\\_forever_\\Interface\\AddOns\\XPAtelier', 'D:\\My Games\\WoW\\World of Warcraft Launcher.exe', 'file:///D:/My%20Games/WoW' + END]) {
+    lua(w, 'ns.db.wowFolder = ""'); w.type(e, p); press(w, 'Use'); assert.equal(link.text, 'file:///D:/My%20Games/WoW' + END, p); assert.equal(lua(w, 'return ns.db.wowFolder'), 'D:\\My Games\\WoW'); }
+  for (const p of ['', 'World of Warcraft', 'https://example.com/', 'D:\\a|b', 'C:']) { w.type(e, p); press(w, 'Use'); assert.equal(link.text, 'file:///D:/My%20Games/WoW' + END, p); assert.ok(w.byText(win(w), 'This is not a complete path. It starts with a drive, for example D:\\')); }
+  assert.equal(lua(up(saved(w)), 'return ns.Own:Link()'), link.text); assert.equal(lua(up({ saved: '{ wowFolder = 5 }' }), 'return ns.Own:Link()'), 'file:///C:/Program%20Files%20(x86)/World%20of%20Warcraft' + END);
+  assert.equal(lua(w, 'ns.db.wowFolder = "D:\\\\Spiele & Söhne #1\\\\100%" return ns.Own:Link()'), 'file:///D:/Spiele%20%26%20S%C3%B6hne%20%231/100%25' + END); assert.equal(lua(w, 'ns.db.wowFolder = "/Applications/World of Warcraft" return ns.Own:Link()'), 'file:///Applications/World%20of%20Warcraft' + END);
+  lua(w, 'ns.db.wowFolder = "D:\\\\" ns.x = ns.Own:Link()'); assert.equal(lua(w, 'return ns.x'), 'file:///D:' + END);
+  const o = withPictures(); assert.equal(lua(o, 'return ns.Own:Link()'), lua(o, 'return ns.Own.converter'));
+});
+
 test('own pictures as figure: plays, keeps its proportions, mirrors, and is missing without harm', () => {
   const w = withPictures(); lua(w, 'ns.Design:Apply({ figL = "g:cat", figLSize = 80, figLMove = "none" })'); w.wait(0.1); const [t] = art(w, CAT); assert.deepEqual([t.w, t.h], [80, 40]); const seen = new Set(); for (let i = 0; i < 20; i++) { w.tick(0.05); seen.add(t.tc.map((v) => v.toFixed(2)).join()); } assert.equal(seen.size, 3);
   lua(w, 'ns.Design:Set("figLFlip", true)'); w.wait(0.1); assert.ok(t.tc[0] > t.tc[1]); for (const m of ['bob', 'breathe', 'wiggle', 'spin', 'jump']) { lua(w, `ns.Design:Set("figLMove", "${m}")`); w.wait(3); } lua(w, 'ns.Design:Set("figL", "a:cat")'); w.wait(0.1); assert.deepEqual(t.tc, [0, 1, 0, 1]);

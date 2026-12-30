@@ -34,7 +34,7 @@ local L = {
 	OWN_MODEL_2 = "2. 생물의 링크를 여기에 붙여 넣거나 NPC 번호를 입력하세요. 게임에서 생물을 대상으로 지정해도 됩니다. 모형이 비어 있으면 이 게임 버전에 없는 생물입니다.",
 	DATABASE = "https://www.wowhead.com/forever/ko/npcs", COPY = "링크 복사", COPY_NOW = "이제 Ctrl+C를 누르세요", USE = "사용", USE_DISPLAY = "디스플레이 ID입니다", USE_DISPLAY_DESC = "일부 데이터베이스는 NPC 번호 대신 디스플레이 ID를 보여 줍니다.", USE_TARGET = "내 대상 사용",
 	MODEL_OK = "완료되었습니다. 모형을 불러오는 데 잠시 걸릴 수 있습니다.", MODEL_BAD = "이 텍스트에는 생물 번호가 없습니다.", NO_TARGET = "플레이어가 아닌 생물을 먼저 대상으로 지정하세요.",
-	OWN_HOW = "내 이미지와 GIF 추가", OWN_1 = "1. 변환기 열기: 링크를 복사해 Chrome이나 Edge에 붙여 넣으세요.", OWN_1_FILE = "1. WoW 폴더의 이 파일을 Chrome이나 Edge로 여세요:", OWN_2 = "2. 이미지, GIF 또는 3D 모델(GLB)을 페이지에 놓고 \"WoW에 저장\"을 클릭하세요.", OWN_3 = "3. 인터페이스를 다시 불러오세요. 이미지가 아래에 나타납니다.", RELOAD = "다시 불러오기 (/reload)",
+	OWN_HOW = "내 이미지와 GIF 추가", OWN_1 = "1. 변환기 열기: 링크를 복사해 Chrome이나 Edge에 붙여 넣으세요.", OWN_PATH = "페이지를 찾을 수 없나요? WoW가 다른 폴더에 있는 것입니다. 경로를 여기에 붙여넣으세요. 예: D:\\Games\\World of Warcraft", OWN_PATH_OK = "위 링크가 이제 폴더에 맞습니다. 다시 복사하세요.", OWN_PATH_BAD = "전체 경로가 아닙니다. 드라이브로 시작해야 합니다. 예: D:\\", OWN_2 = "2. 이미지, GIF 또는 3D 모델(GLB)을 페이지에 놓고 \"WoW에 저장\"을 클릭하세요.", OWN_3 = "3. 인터페이스를 다시 불러오세요. 이미지가 아래에 나타납니다.", RELOAD = "다시 불러오기 (/reload)",
 	OWN_PICK = "내 이미지 사용", OWN_EMPTY = "아직 이미지가 없습니다. GifStrike 애드온의 GIF도 여기에 나타납니다.", NONE_OWN = "없음", OWN_SHARE = "공유 코드에는 내 이미지가 들어 있지 않습니다. 친구에게는 단순한 재질로 보입니다.",
 	FIT = "바에 맞추기", FIT_tile = "나란히", FIT_cover = "자르기", FIT_stretch = "늘이기", FIT_POS = "이미지 위치",
 	MOVE_none = "없음", MOVE_bob = "떠다니기", MOVE_breathe = "숨쉬기", MOVE_wiggle = "흔들리기", MOVE_spin = "돌기", MOVE_jump = "뛰기",

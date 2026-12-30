@@ -250,7 +250,7 @@ function create() {
     },
     format(f, ...a) { let i = 0; return [str(f, 1, 'format').replace(/%([-+ #0]*)(\d*)(?:\.(\d+))?([a-zA-Z%])/g, (_, fl, w, pr, c) => { if (c === '%') return '%'; const v = a[i++]; let s;
       if (v === undefined) fail(`bad argument #${i + 1} to 'format' (no value)`);
-      if (c === 'd') s = String(Math.trunc(R.num(v))); else if (c === 'f') s = R.num(v).toFixed(pr === undefined ? 6 : +pr); else if (c === 's') { s = str(v, i + 1, 'format'); if (pr !== undefined) s = s.slice(0, +pr); } else if (c === 'x') s = R.num(v).toString(16); else fail(`invalid option '%${c}' to 'format'`);
+      if (c === 'd') s = String(Math.trunc(R.num(v))); else if (c === 'f') s = R.num(v).toFixed(pr === undefined ? 6 : +pr); else if (c === 's') { s = str(v, i + 1, 'format'); if (pr !== undefined) s = s.slice(0, +pr); } else if (c === 'x') s = R.num(v).toString(16); else if (c === 'X') s = R.num(v).toString(16).toUpperCase(); else fail(`invalid option '%${c}' to 'format'`);
       return fl.includes('-') ? s.padEnd(+w) : s.padStart(+w, fl.includes('0') ? '0' : ' '); })]; },
     sub(s, i, j = -1) { s = str(s, 1, 'sub'); const n = s.length; if (i < 0) i = Math.max(n + i + 1, 1); else if (i === 0) i = 1; if (j < 0) j = n + j + 1; return [s.slice(i - 1, Math.max(j, i - 1))]; },
     lower: (s) => [str(s, 1, 'lower').replace(/[A-Z]/g, (c) => c.toLowerCase())], upper: (s) => [str(s, 1, 'upper').replace(/[a-z]/g, (c) => c.toUpperCase())],

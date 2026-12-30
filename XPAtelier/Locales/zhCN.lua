@@ -34,7 +34,7 @@ local L = {
 	OWN_MODEL_2 = "2. 把生物的链接粘贴到这里，或输入它的 NPC 编号。在游戏中也可以直接选中一个生物。如果模型是空的，说明当前游戏版本中没有它。",
 	DATABASE = "https://www.wowhead.com/forever/cn/npcs", COPY = "复制链接", COPY_NOW = "现在按 Ctrl+C", USE = "使用", USE_DISPLAY = "这是显示 ID", USE_DISPLAY_DESC = "有些数据库显示的是显示 ID，而不是 NPC 编号。", USE_TARGET = "使用我的目标",
 	MODEL_OK = "完成。加载模型可能需要一点时间。", MODEL_BAD = "这段文字中没有生物编号。", NO_TARGET = "请先选中一个生物，而不是玩家。",
-	OWN_HOW = "添加自己的图片和 GIF", OWN_1 = "1. 打开转换器：复制链接并粘贴到 Chrome 或 Edge 中。", OWN_1_FILE = "1. 用 Chrome 或 Edge 打开魔兽世界文件夹中的这个文件：", OWN_2 = "2. 把图片、GIF 或 3D 模型（GLB）拖到页面上，然后点击“保存到魔兽世界”。", OWN_3 = "3. 重新加载界面。之后你的图片会显示在下方。", RELOAD = "重新加载（/reload）",
+	OWN_HOW = "添加自己的图片和 GIF", OWN_1 = "1. 打开转换器：复制链接并粘贴到 Chrome 或 Edge 中。", OWN_PATH = "找不到页面？说明魔兽世界在其他文件夹中。请在此粘贴路径，例如 D:\\Games\\World of Warcraft：", OWN_PATH_OK = "上面的链接现在与你的文件夹一致。请重新复制。", OWN_PATH_BAD = "路径不完整。路径应以盘符开头，例如 D:\\", OWN_2 = "2. 把图片、GIF 或 3D 模型（GLB）拖到页面上，然后点击“保存到魔兽世界”。", OWN_3 = "3. 重新加载界面。之后你的图片会显示在下方。", RELOAD = "重新加载（/reload）",
 	OWN_PICK = "使用我的图片", OWN_EMPTY = "还没有图片。GifStrike 插件中的 GIF 也会显示在这里。", NONE_OWN = "无", OWN_SHARE = "分享代码不包含你的图片。朋友看到的是普通材质。",
 	FIT = "适应经验条", FIT_tile = "平铺", FIT_cover = "裁剪", FIT_stretch = "拉伸", FIT_POS = "显示部分",
 	MOVE_none = "无", MOVE_bob = "漂浮", MOVE_breathe = "呼吸", MOVE_wiggle = "摇摆", MOVE_spin = "旋转", MOVE_jump = "跳跃",

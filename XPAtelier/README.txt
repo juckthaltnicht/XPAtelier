@@ -1,4 +1,4 @@
-XP Atelier 1.4.0
+XP Atelier 1.4.1
 
 A modern experience bar for World of Warcraft that you design yourself.
 

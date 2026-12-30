@@ -3,6 +3,39 @@ local _, ns = ...
 
 ns.News = {
 	{
+		version = "1.4.1",
+		enUS = {
+			"The link to the converter page is now complete and opens right in the browser, also after a fresh install. If your WoW is not in the usual folder, enter it once on the page \"Your pictures\".",
+		},
+		deDE = {
+			"Der Link zur Konverter-Seite ist jetzt vollständig und öffnet sich direkt im Browser, auch nach einer frischen Installation. Liegt dein WoW nicht im üblichen Ordner, gib ihn einmal auf der Seite „Eigene Bilder“ an.",
+		},
+		frFR = {
+			"Le lien vers le convertisseur est maintenant complet et s'ouvre directement dans le navigateur, même après une nouvelle installation. Si WoW n'est pas dans le dossier habituel, indiquez-le une fois sur la page de vos images.",
+		},
+		esES = {
+			"El enlace al conversor ahora está completo y se abre directamente en el navegador, también tras una instalación nueva. Si WoW no está en la carpeta habitual, indícala una vez en la página de tus imágenes.",
+		},
+		itIT = {
+			"Il link al convertitore ora è completo e si apre direttamente nel browser, anche dopo una nuova installazione. Se WoW non è nella cartella solita, indicala una volta nella pagina delle tue immagini.",
+		},
+		ptBR = {
+			"O link para o conversor agora está completo e abre direto no navegador, também após uma instalação nova. Se o WoW não estiver na pasta habitual, informe-a uma vez na página das suas imagens.",
+		},
+		ruRU = {
+			"Ссылка на конвертер теперь полная и открывается прямо в браузере, в том числе после новой установки. Если WoW не в обычной папке, укажите её один раз на странице своих картинок.",
+		},
+		koKR = {
+			"변환기 링크가 이제 완전한 주소이며, 새로 설치한 뒤에도 브라우저에서 바로 열립니다. WoW가 일반 폴더에 없다면 내 이미지 페이지에서 한 번만 입력하세요.",
+		},
+		zhCN = {
+			"转换器链接现在是完整的，全新安装后也能直接在浏览器中打开。如果魔兽世界不在默认文件夹中，请在自己图片的页面上填写一次。",
+		},
+		zhTW = {
+			"轉換器連結現在是完整的，全新安裝後也能直接在瀏覽器中開啟。如果魔獸世界不在預設資料夾中，請在自己圖片的頁面上填寫一次。",
+		},
+	},
+	{
 		version = "1.4.0",
 		enUS = {
 			"16 new themes, 32 in all: Volcano, Ocean, Cherry blossom, Halloween, Honey, Galaxy, Circuit, Pirate treasure and more.",

@@ -1,3 +1,6 @@
+1.4.1
+- The link to the converter page is now complete and opens right in the browser, also after a fresh install. If your WoW is not in the usual folder, enter it once on the page "Your pictures".
+
 1.4.0
 - 16 new themes, 32 in all: Volcano, Ocean, Cherry blossom, Halloween, Honey, Galaxy, Circuit, Pirate treasure and more.
 - 28 new drawn figures, for example wolf, unicorn, robot, chest and rocket, and six new movements for them.
