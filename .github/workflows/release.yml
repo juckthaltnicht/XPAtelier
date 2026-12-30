@@ -1,0 +1,54 @@
+# Tests every push. A new version number in XPAtelier.toc is released on GitHub and CurseForge.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      curseforge:
+        description: Upload the current version to CurseForge again
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run build
+      - run: npm test
+      - id: info
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node dev/release.js info >> "$GITHUB_OUTPUT"
+          version=$(node dev/release.js info | cut -d= -f2)
+          if gh release view "v$version" > /dev/null 2>&1; then echo "new=false"; else echo "new=true"; fi >> "$GITHUB_OUTPUT"
+      - name: GitHub release
+        if: steps.info.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.info.outputs.version }}
+        run: gh release create "v$VERSION" "dist/XPAtelier-$VERSION.zip" --target "$GITHUB_SHA" --title "XP Atelier $VERSION" --notes-file dist/notes.md
+      - name: CurseForge upload
+        if: vars.CF_PROJECT_ID != '' && (steps.info.outputs.new == 'true' || inputs.curseforge)
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: node dev/release.js upload
+      - name: CurseForge token check
+        if: github.event_name == 'workflow_dispatch' && !inputs.curseforge
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_PROJECT_ID: ${{ vars.CF_PROJECT_ID }}
+        run: node dev/release.js check

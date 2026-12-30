@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src data: blob:; connect-src https: blob:">
+<meta name="referrer" content="no-referrer">
+<title>XP Atelier Converter</title>
+<style>
+:root { --bg:#0f1117; --panel:#151820; --card:#1d212b; --hover:#282d3a; --line:#323849; --text:#eff2f8; --muted:#9aa4ba; --accent:#b07dff; --ink:#13151c; --bad:#f7707a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:1080px; margin:0 auto; padding:24px 24px 120px; }
+header { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+header img { width:36px; height:36px; }
+header b { font-size:19px; font-weight:600; } header b span { color:var(--accent); }
+header select { margin-left:auto; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 6px; font-weight:650; letter-spacing:-.01em; }
+h2 { font-size:17px; margin:0; font-weight:600; }
+p { margin:0; } .muted { color:var(--muted); }
+button, select, input { font:inherit; color:inherit; }
+button, .button { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 16px; cursor:pointer; }
+button:hover, .button:hover { background:var(--hover); }
+button.primary { background:var(--accent); border-color:var(--accent); color:var(--ink); font-weight:600; } button.primary:hover { background:#c9a5ff; }
+button:disabled { opacity:.45; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+select, input[type=url], input[type=text] { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 12px; }
+#drop { margin-top:24px; border:2px dashed var(--line); border-radius:12px; background:var(--panel); padding:38px 24px; text-align:center; }
+#drop.over { border-color:var(--accent); background:var(--card); }
+#drop p:first-child { font-size:19px; font-weight:600; margin-bottom:14px; } #drop .muted { margin-top:12px; font-size:13px; }
+#folder { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; padding:16px 18px; border-radius:12px; background:var(--panel); border:1px solid var(--line); }
+#folder div { flex:1 1 420px; min-width:0; } #folder p { font-size:14px; } #path { width:100%; margin-top:8px; padding:6px 10px; font-size:13px; }
+#link { display:flex; gap:10px; margin-top:12px; } #link input { flex:1; min-width:0; }
+#options { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:20px; }
+#options label { display:grid; gap:5px; font-size:13px; color:var(--muted); } #options select { color:var(--text); font-size:15px; width:100%; }
+.bar { display:flex; align-items:center; gap:12px; margin:36px 0 14px; } .bar button { margin-left:auto; }
+#list { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:12px; }
+#list:empty { display:none; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; position:relative; }
+.item canvas { width:100%; height:130px; display:block; object-fit:contain; border-radius:6px; background:repeating-conic-gradient(#1a1e27 0 25%,#222733 0 50%) 0 0/20px 20px; }
+.item input { width:100%; margin-top:10px; padding:6px 9px; font-size:14px; }
+.item small { display:block; color:var(--muted); margin-top:7px; font-variant-numeric:tabular-nums; }
+.item .x { position:absolute; top:18px; right:18px; padding:2px 10px; font-size:13px; }
+.tag { position:absolute; top:18px; left:18px; font-size:12px; padding:2px 8px; border-radius:6px; background:var(--accent); color:var(--ink); font-weight:600; } .tag.old { background:var(--line); color:var(--text); }
+#log:not(:empty) { margin-top:16px; } #log div { padding:10px 14px; border-radius:8px; background:var(--panel); border:1px solid var(--line); margin-top:8px; overflow-wrap:anywhere; } #log .bad { border-color:var(--bad); } #log a { color:var(--accent); margin-left:8px; }
+footer { position:fixed; inset:auto 0 0; background:var(--panel); border-top:1px solid var(--line); }
+footer div { max-width:1080px; margin:0 auto; padding:14px 24px; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; } footer p { flex:1 1 300px; font-size:14px; }
+dialog { width:min(640px,calc(100vw - 32px)); padding:26px 28px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--text); }
+dialog::backdrop { background:rgba(5,6,10,.72); }
+dialog h2 { font-size:22px; margin-bottom:18px; }
+dialog ol { list-style:none; margin:0; padding:0; counter-reset:n; display:grid; gap:12px; }
+dialog li { counter-increment:n; position:relative; padding:14px 16px 14px 62px; min-height:60px; border-radius:10px; background:var(--card); }
+dialog li::before { content:counter(n); position:absolute; left:14px; top:14px; width:32px; height:32px; display:grid; place-items:center; border-radius:8px; background:var(--accent); color:var(--ink); font-weight:700; }
+#copyRow { display:flex; gap:8px; margin-top:10px; } #copyRow input { flex:1; min-width:0; padding:6px 10px; font-size:13px; } #copyRow button { padding:6px 12px; font-size:14px; }
+dialog > div { display:flex; align-items:center; gap:14px; margin-top:18px; } dialog > div p { flex:1; font-size:13px; }
+.hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img alt="" src="%LOGO%"><b>XP <span>Atelier</span></b><select id="lang" aria-label="Language"></select></header>
+  <h1 data-t="title"></h1>
+  <p class="muted" data-t="intro"></p>
+  <div id="folder"><div><p class="muted" id="where"></p><input type="text" id="path" readonly spellcheck="false" aria-label="AddOns"></div><button id="connect"></button></div>
+  <div id="drop">
+    <p data-t="drop"></p>
+    <button id="browse" data-t="browse"></button>
+    <input id="files" type="file" multiple class="hide" accept=".gif,.webp,.apng,.png,.jpg,.jpeg,.glb">
+    <p class="muted" data-t="types"></p>
+  </div>
+  <form id="link"><input type="url" id="url" data-p="link" autocomplete="off" spellcheck="false"><button data-t="add"></button></form>
+  <div id="options">
+    <label><span data-t="size"></span><select id="side"><option>128</option><option>192</option><option selected>256</option><option>384</option><option>512</option></select></label>
+    <label><span data-t="fps"></span><select id="fps"><option>12</option><option>15</option><option>20</option><option selected>25</option><option>30</option></select></label>
+    <label><span data-t="sheet"></span><select id="sheet"><option>1024</option><option selected>2048</option><option>4096</option></select></label>
+    <label><span data-t="format"></span><select id="format"><option value="blp" data-t="blp"></option><option value="tga" data-t="tga"></option></select></label>
+  </div>
+  <div id="log" role="status" aria-live="polite"></div>
+  <div class="bar"><h2 data-t="list"></h2><button id="load" data-t="load"></button><input id="dir" type="file" webkitdirectory class="hide"></div>
+  <p class="muted" id="empty" data-t="empty"></p>
+  <div id="list"></div>
+</div>
+<footer><div><p class="muted" id="hint"></p><button id="openFolder" data-t="openFolder"></button><button id="zip" data-t="zip"></button><button id="save" class="primary" data-t="save"></button></div></footer>
+<dialog id="guide" aria-labelledby="g0">
+  <h2 id="g0" data-t="g0"></h2>
+  <ol>
+    <li><span id="g1"></span><div id="copyRow"><input type="text" id="path2" readonly spellcheck="false" aria-label="AddOns"><button id="copy" type="button"></button></div></li>
+    <li data-t="g2"></li>
+    <li data-t="g3"></li>
+    <li data-t="g4"></li>
+  </ol>
+  <div><p class="muted" data-t="gNote"></p><button id="closeGuide" class="primary" data-t="close"></button></div>
+</dialog>
+<script>%CORE%</script>
+<script>%GLB%</script>
+<script>%TEXTS%</script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id), C = XPACore;
+let lang = 'en', busy = 0;
+/* One entry per picture. meta: library data; old: already in the library; data: file bytes,
+   or null while an old entry is only known from its preview; bytes: file size; url: preview picture */
+const items = [];
+let dropped = new Set(); // files of removed entries, deleted on the next save
+
+const t = (k, v) => { let s = T[lang][k]; for (const x in v || {}) s = s.replace('{' + x + '}', () => v[x]); return s; };
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); e.setAttribute('aria-label', t(e.dataset.p)); });
+  draw();
+}
+for (const k in NAMES) $('lang').add(new Option(NAMES[k], k));
+{
+  const n = navigator.language || 'en';
+  lang = T[n.slice(0, 2)] ? n.slice(0, 2) : 'en';
+  $('lang').value = lang;
+}
+$('lang').onchange = () => { lang = $('lang').value; applyLanguage(); };
+
+function log(text, bad, href) {
+  const d = document.createElement('div');
+  d.textContent = text; if (bad) d.className = 'bad';
+  if (href) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('eOpen'); d.append(a); }
+  $('log').prepend(d);
+  while ($('log').children.length > 6) $('log').lastChild.remove();
+}
+const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB');
+const pause = () => new Promise((r) => setTimeout(r));
+
+/* ---------- Reading files ---------- */
+async function decode(file, bytes) {
+  if (C.isGif(bytes)) { const g = C.parseGif(bytes); return { w: g.w, h: g.h, delays: g.delays, frames: () => C.gifFrames(g) }; }
+  if (GLB.isGlb(bytes)) { try { return await GLB.turn(bytes, +$('side').value); } catch (e) { throw /^(packed|big|webgl|type)$/.test(e.message) ? e : new Error('broken'); } }
+  const sig = String.fromCharCode(...bytes.subarray(0, 12));
+  const type = sig.startsWith('\x89PNG') ? 'image/png' : sig.startsWith('RIFF') && sig.endsWith('WEBP') ? 'image/webp' : bytes[0] === 0xff && bytes[1] === 0xd8 ? 'image/jpeg' : null;
+  if (!type) throw new Error('type');
+  const grab = (src, w, h) => { const c = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true }); c.drawImage(src, 0, 0, w, h); return c.getImageData(0, 0, w, h).data; };
+  if (self.ImageDecoder && type !== 'image/jpeg') {
+    const dec = new ImageDecoder({ data: bytes, type, preferAnimation: true });
+    await dec.tracks.ready; await dec.completed;
+    const n = dec.tracks.selectedTrack.frameCount;
+    if (n > C.LIMITS.frames) throw new Error('too-long');
+    if (n > 1) {
+      // Shrink while reading, so long animations do not fill the memory.
+      const frames = [], delays = []; let w, h;
+      for (let i = 0; i < n; i++) {
+        const { image } = await dec.decode({ frameIndex: i });
+        const k = Math.min(1, 512 / Math.max(image.displayWidth, image.displayHeight));
+        w = w || Math.max(1, Math.round(image.displayWidth * k)); h = h || Math.max(1, Math.round(image.displayHeight * k));
+        frames.push(grab(image, w, h)); delays.push(Math.max(20, Math.round((image.duration || 100000) / 1000))); image.close();
+      }
+      dec.close();
+      return { w, h, delays, frames: () => frames };
+    }
+    dec.close();
+  }
+  const bmp = await createImageBitmap(new Blob([bytes], { type }));
+  if (bmp.width > C.LIMITS.side * 2 || bmp.height > C.LIMITS.side * 2) throw new Error('big');
+  const px = grab(bmp, bmp.width, bmp.height);
+  return { w: bmp.width, h: bmp.height, delays: [100], frames: () => [px] };
+}
+
+async function addFile(file, name) {
+  name = C.cleanName(name || file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' '));
+  if (file.size > C.LIMITS.fileBytes) return log(t('eBig', { n: name }), true);
+  busy++; draw();
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const src = await decode(file, bytes), opts = { side: +$('side').value, sheet: +$('sheet').value, fps: +$('fps').value };
+    await pause();
+    const pl = C.plan(src.w, src.h, src.delays, opts), sheet = C.buildSheet(src.frames(), src.w, src.h, pl), tga = $('format').value === 'tga';
+    await pause();
+    const data = tga ? C.encodeTga(sheet.px, pl.W, pl.H) : C.encodeBlp(sheet.px, pl.W, pl.H, sheet.opaque);
+    const id = C.makeId(name, taken());
+    items.unshift({ data, meta: { id, name, file: id + (tga ? '.tga' : '.blp'), w: pl.cw, h: pl.ch, sw: pl.W, sh: pl.H, cols: pl.cols, d: pl.picks.map((p) => Math.max(1, Math.round(p.d))) } });
+  } catch (e) {
+    log(t(e.message === 'type' ? 'eType' : e.message === 'packed' ? 'ePacked' : e.message === 'webgl' ? 'eModel' : e.message === 'big' || e.message === 'bad-size' ? 'eBig' : /too-(long|many)/.test(e.message) ? 'eLong' : 'eBroken', { n: name }), true);
+  } finally { busy--; draw(); }
+}
+// Ids and file names of removed entries stay reserved until the next save.
+const taken = () => new Set([...items.map((i) => i.meta.id), ...[...dropped].map((f) => f.replace(/\.\w+$/, ''))]);
+async function addAll(files) { for (const f of files) await addFile(f); }
+
+async function addUrl(text) {
+  const url = C.resolveUrl(text);
+  if (!url) return log(t('eUrl'), true);
+  busy++; draw();
+  let blob;
+  try {
+    const stop = AbortSignal.timeout(45000), r = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: stop });
+    if (!r.ok) throw new Error(r.status);
+    if (+r.headers.get('content-length') > C.LIMITS.fileBytes) return log(t('eBig', { n: C.nameFromUrl(url) }), true);
+    blob = await r.blob();
+  } catch (e) { return log(t('eBlocked'), true, url); } finally { busy--; draw(); }
+  if (/^text\//.test(blob.type)) return log(t('eBlocked'), true, url);
+  await addFile(new File([blob], 'link.gif'), C.nameFromUrl(url));
+  $('url').value = '';
+}
+
+/* ---------- The list ---------- */
+let sheets = new Map(); // item -> canvas with the sheet, for the preview
+function sheetOf(item) {
+  if (sheets.has(item)) return sheets.get(item);
+  const m = item.meta, k = Math.min(1, 176 / m.w, 130 / m.h), w = Math.max(1, Math.round(m.w * k)), h = Math.max(1, Math.round(m.h * k)); let px;
+  if (/\.blp$/.test(m.file)) px = C.decodeBlp(item.data).px;
+  else { px = new Uint8ClampedArray(m.sw * m.sh * 4); for (let y = 0; y < m.sh; y++) for (let x = 0; x < m.sw; x++) { const s = 18 + ((m.sh - 1 - y) * m.sw + x) * 4, o = (y * m.sw + x) * 4; px[o] = item.data[s + 2]; px[o + 1] = item.data[s + 1]; px[o + 2] = item.data[s]; px[o + 3] = item.data[s + 3]; } }
+  // Only the frames are kept, at preview size.
+  const full = new OffscreenCanvas(m.sw, m.sh);
+  full.getContext('2d').putImageData(new ImageData(px, m.sw, m.sh), 0, 0);
+  const rows = Math.ceil(m.d.length / m.cols), c = new OffscreenCanvas(w * m.cols, h * rows);
+  c.getContext('2d').drawImage(full, 0, 0, m.w * m.cols, m.h * rows, 0, 0, w * m.cols, h * rows);
+  const o = { c, w, h }; sheets.set(item, o); return o;
+}
+function draw() {
+  $('empty').classList.toggle('hide', items.length > 0 && !busy);
+  $('empty').textContent = busy ? t('working') : t('empty');
+  $('save').disabled = $('zip').disabled = busy > 0 || (!items.length && !dropped.size);
+  $('save').classList.toggle('hide', !self.showDirectoryPicker);
+  drawFolder();
+  const have = new Map([...$('list').children].map((e) => [e.item, e]));
+  $('list').replaceChildren(...items.map((item) => {
+    let e = have.get(item);
+    if (!e) {
+      e = document.createElement('div'); e.className = 'item'; e.item = item;
+      const view = document.createElement('canvas'), s = sheetOf(item); view.width = s.w; view.height = s.h;
+      const tag = document.createElement('span'), x = document.createElement('button'), name = document.createElement('input'), info = document.createElement('small');
+      x.className = 'x'; x.type = 'button';
+      x.onclick = () => { items.splice(items.indexOf(item), 1); sheets.delete(item); if (item.old) dropped.add(item.meta.file); draw(); };
+      name.type = 'text'; name.maxLength = 40; name.value = item.meta.name;
+      name.onchange = () => { item.meta.name = name.value = C.cleanName(name.value); };
+      e.append(view, tag, x, name, info);
+    }
+    const [view, tag, x, name, info] = e.children, m = item.meta, size = item.data ? item.data.length : item.bytes;
+    tag.className = item.old ? 'tag old' : 'tag'; tag.textContent = t(item.old ? 'inWow' : 'fresh');
+    x.textContent = t('remove'); name.setAttribute('aria-label', t('name'));
+    info.textContent = `${m.w} × ${m.h} · ${t('frames', { n: m.d.length })} · ${kb(size)}`;
+    return e;
+  }));
+}
+(function animate(now) {
+  for (const e of $('list').children) {
+    const m = e.item.meta, s = sheetOf(e.item), total = m.d.reduce((a, b) => a + b, 0); let p = (now || 0) % total, i = 0;
+    while (i < m.d.length - 1 && p >= m.d[i]) p -= m.d[i++];
+    if (e.frame === i) continue;
+    e.frame = i; const g = e.firstChild.getContext('2d'); g.clearRect(0, 0, s.w, s.h);
+    g.drawImage(s.c, (i % m.cols) * s.w, Math.floor(i / m.cols) * s.h, s.w, s.h, 0, 0, s.w, s.h);
+  }
+  requestAnimationFrame(animate);
+})();
+
+/* ---------- Existing library, saving ---------- */
+/* read(name) -> bytes or null. Entries already in the list win. */
+async function loadLibrary(read) {
+  const text = await read('library.json');
+  const m = C.readManifest(text ? new TextDecoder().decode(text) : '');
+  converter = converter || m.converter;
+  for (const meta of m.gifs) {
+    if (dropped.has(meta.file)) continue;
+    const twin = items.find((i) => i.meta.id === meta.id);
+    if (twin && twin.old && twin.data) continue;
+    const data = await read(meta.file); if (!data || !data.length) continue;
+    if (!(/\.blp$/.test(meta.file) ? data.length >= 1172 && data[0] === 66 && data[1] === 76 && data[2] === 80 : data.length === 18 + meta.sw * meta.sh * 4)) continue;
+    if (twin && twin.old) { twin.data = data; continue; }
+    if (twin) { // A new entry got the same id: rename the new one.
+      twin.meta.id = C.makeId(twin.meta.id, new Set([...taken(), ...m.gifs.map((x) => x.id)]));
+      twin.meta.file = twin.meta.id + twin.meta.file.slice(-4);
+    }
+    items.push({ meta, data, old: true });
+  }
+  // Entries only known from their preview, but no longer in the folder
+  for (let i = items.length - 1; i >= 0; i--) if (!items[i].data) { sheets.delete(items[i]); items.splice(i, 1); }
+  draw();
+}
+const own = location.href.split(/[?#]/)[0];
+let converter = C.isConverterLink(own) ? own : undefined;
+const manifest = () => ({ version: 1, converter, gifs: items.map((i) => i.meta) });
+
+/* ---------- Previews: the page shows the library at once, without access to the folder ---------- */
+const PREVIEW = 'preview.js';
+async function previewFile() {
+  const p = {};
+  for (const i of items) {
+    if (!i.url) {
+      const blob = await sheetOf(i).c.convertToBlob({ type: 'image/webp', quality: 0.75 });
+      i.url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
+    }
+    p[i.meta.id] = { bytes: i.data ? i.data.length : i.bytes, url: i.url };
+  }
+  return new TextEncoder().encode('XPAtelierSaved(' + JSON.stringify({ ...manifest(), previews: p }) + ');\n');
+}
+async function showPreviews() {
+  if (!converter) return;
+  let saved;
+  self.XPAtelierSaved = (v) => { saved = v; };
+  await new Promise((ok) => { const e = document.createElement('script'); e.src = '../../' + C.LIBRARY_FOLDER + '/' + PREVIEW + '?' + Date.now(); e.onload = e.onerror = ok; document.head.append(e); });
+  if (!saved || typeof saved !== 'object') return;
+  const m = C.readManifest(JSON.stringify(saved)), p = saved.previews || {};
+  for (const meta of m.gifs) {
+    const v = p[meta.id]; if (!v) continue;
+    const item = { meta, data: null, old: true, bytes: Number(v.bytes) || 0 };
+    if (!/^data:image\/webp;base64,[\w+/=]+$/.test(v.url)) continue;
+    const img = new Image(); img.src = v.url;
+    try { await img.decode(); } catch (e) { continue; }
+    item.url = v.url;
+    sheets.set(item, { c: img, w: img.naturalWidth / meta.cols, h: img.naturalHeight / Math.ceil(meta.d.length / meta.cols) });
+    items.push(item);
+  }
+}
+
+/* ---------- The AddOns folder: chosen once, then remembered by the browser ---------- */
+let root = null;
+const canPick = !!self.showDirectoryPicker;
+const folderPath = converter ? decodeURIComponent(converter).replace(/\/XPAtelier\/Converter\/[^/]*$/i, '').replace(/^file:\/\/\/(?=[a-z]:)/i, '').replace(/^file:\/\//, '') : '';
+const shownPath = /^[a-z]:/i.test(folderPath) ? folderPath.replace(/\//g, '\\') : folderPath;
+// One entry per copy of this page, so several game versions do not mix.
+const store = (fn) => new Promise((ok, no) => {
+  const o = indexedDB.open('xpatelier', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('folders'); o.onerror = () => no(o.error);
+  o.onsuccess = () => { const q = fn(o.result.transaction('folders', 'readwrite').objectStore('folders')); q.onsuccess = () => { ok(q.result); o.result.close(); }; q.onerror = () => { no(q.error); o.result.close(); }; };
+});
+function drawFolder() {
+  $('folder').classList.toggle('hide', !canPick);
+  $('where').textContent = root ? t('connected', { f: shownPath || root.name }) : t(shownPath ? 'connectHint' : 'folder');
+  $('path').value = shownPath; $('path').classList.toggle('hide', !!root || !shownPath);
+  $('connect').textContent = t(root ? 'change' : 'connect'); $('connect').className = root ? '' : 'primary';
+  $('hint').textContent = canPick ? '' : t('folder');
+  $('load').classList.toggle('hide', canPick);
+}
+const child = async (d, n) => { try { return await d.getDirectoryHandle(n); } catch (e) { return null; } };
+// A missing file is fine. Any other problem must stop the work, or the library could be overwritten with less.
+const reader = (dir) => async (n) => {
+  try { return new Uint8Array(await (await (await dir.getFileHandle(n)).getFile()).arrayBuffer()); } catch (e) { if (e.name === 'NotFoundError') return null; throw e; }
+};
+async function readFolder() {
+  const dir = await child(root, C.LIBRARY_FOLDER);
+  if (dir) await loadLibrary(reader(dir));
+}
+/* Accepts AddOns itself, or the game or Interface folder around it. */
+async function useFolder(dir) {
+  let addons = dir;
+  if (await child(addons, 'Interface')) addons = await child(addons, 'Interface');
+  if (await child(addons, 'AddOns')) addons = await child(addons, 'AddOns');
+  if (!(await child(addons, 'XPAtelier')) && addons.name.toLowerCase() !== 'addons') { log(t('eFolder'), true); return false; }
+  root = addons;
+  try { await store((s) => s.put(root, own)); } catch (e) { /* works for this visit only */ }
+  busy++; draw();
+  try { await readFolder(); return true; } catch (e) { log(t('eWrite', { n: e.message }), true); return false; } finally { busy--; draw(); }
+}
+async function copyPath() {
+  if (!shownPath) return false;
+  try { await navigator.clipboard.writeText(shownPath); return true; } catch (e) { return false; /* the path is on the page as well */ }
+}
+/* Browsers let no page start the file manager, so the steps are as short as they can be. */
+async function showGuide() {
+  const mac = /mac/i.test(navigator.platform);
+  $('g1').textContent = shownPath ? t('g1', mac ? { k: 'Finder: ⇧⌘G', v: '⌘V' } : { k: 'Windows + R', v: lang === 'de' ? 'Strg + V' : 'Ctrl + V' }) : t('folder');
+  $('copyRow').classList.toggle('hide', !shownPath); $('path2').value = shownPath;
+  const ok = await copyPath();
+  $('copy').textContent = t(ok ? 'copied' : 'copy');
+  if (!$('guide').open) $('guide').showModal();
+}
+async function connect() {
+  await copyPath();
+  let dir;
+  try { dir = await showDirectoryPicker({ id: 'wow-addons', mode: 'readwrite', ...(root ? { startIn: root } : {}) }); } catch (e) { if (e.name !== 'AbortError') log(t('eSystem'), true); return false; }
+  return useFolder(dir);
+}
+/* True if the folder may be written to. Asks only if needed. */
+async function access() {
+  if (!root) return connect();
+  const mode = { mode: 'readwrite' };
+  if ((await root.queryPermission(mode)) !== 'granted' && (await root.requestPermission(mode)) !== 'granted') return false;
+  try { await root.keys().next(); } catch (e) { root = null; draw(); return connect(); }
+  return true;
+}
+
+async function save() {
+  if (!(await access())) return;
+  busy++; draw();
+  try {
+    const dir = await root.getDirectoryHandle(C.LIBRARY_FOLDER, { create: true });
+    await loadLibrary(reader(dir));
+    const put = async (n, data) => { const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(data); await w.close(); };
+    // Media first, the list last: an interrupted save never leaves a list with missing files.
+    for (const i of items) if (!i.old) await put(i.meta.file, i.data);
+    for (const f of C.libraryFiles(manifest())) await put(f.name, f.data);
+    await put(PREVIEW, await previewFile());
+    const used = new Set(items.map((i) => i.meta.file));
+    for (const f of dropped) if (!used.has(f)) { try { await dir.removeEntry(f); } catch (e) { /* already gone */ } }
+    dropped.clear(); items.forEach((i) => { i.old = true; });
+    log(t('saved', { f: (shownPath || root.name) + '\\' + C.LIBRARY_FOLDER }) + ' ' + t('restart'));
+  } catch (e) { log(t('eWrite', { n: e.message }), true); } finally { busy--; draw(); }
+}
+async function saveZip() {
+  const at = (n) => C.LIBRARY_FOLDER + '/' + n;
+  // Entries only known from their preview stay in the list; their files are already in the folder.
+  const z = C.zip([...C.libraryFiles(manifest()).map((f) => ({ name: at(f.name), data: f.data })), { name: at(PREVIEW), data: await previewFile() }, ...items.filter((i) => i.data).map((i) => ({ name: at(i.meta.file), data: i.data }))]);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([z], { type: 'application/zip' })); a.download = C.LIBRARY_FOLDER + '.zip'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  await showGuide();
+}
+
+/* ---------- Wiring ---------- */
+$('browse').onclick = () => $('files').click();
+$('files').onchange = async () => { const f = [...$('files').files]; $('files').value = ''; await addAll(f); };
+$('link').onsubmit = (e) => { e.preventDefault(); if ($('url').value.trim()) addUrl($('url').value); };
+$('connect').onclick = connect; $('path').onfocus = () => $('path').select(); $('save').onclick = save; $('zip').onclick = saveZip; $('openFolder').onclick = showGuide; $('closeGuide').onclick = () => $('guide').close(); $('path2').onfocus = () => $('path2').select();
+$('copy').onclick = async () => { $('copy').textContent = t((await copyPath()) ? 'copied' : 'copy'); }; $('load').onclick = () => $('dir').click();
+$('dir').onchange = async () => {
+  const files = new Map([...$('dir').files].filter((f) => f.webkitRelativePath.split('/').slice(-2)[0] === C.LIBRARY_FOLDER).map((f) => [f.name, f]));
+  $('dir').value = '';
+  await loadLibrary(async (n) => (files.has(n) ? new Uint8Array(await files.get(n).arrayBuffer()) : null));
+};
+let depth = 0;
+addEventListener('dragenter', (e) => { e.preventDefault(); depth++; $('drop').classList.add('over'); });
+addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; $('drop').classList.remove('over'); } });
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => {
+  e.preventDefault(); depth = 0; $('drop').classList.remove('over');
+  const first = e.dataTransfer.items[0], entry = first && first.webkitGetAsEntry && first.webkitGetAsEntry();
+  if (entry && entry.isDirectory) { // The AddOns folder can be dropped, too.
+    if (canPick) first.getAsFileSystemHandle().then(async (h) => { if ((await h.requestPermission({ mode: 'readwrite' })) === 'granted') await useFolder(h); }).catch(() => log(t('eSystem'), true));
+    return;
+  }
+  const files = [...e.dataTransfer.files], url = e.dataTransfer.getData('text/uri-list').split('\n')[0];
+  if (files.length) addAll(files); else if (url) addUrl(url);
+});
+addEventListener('paste', (e) => { if (e.target.tagName !== 'INPUT' && e.clipboardData.files.length) addAll([...e.clipboardData.files]); });
+addEventListener('beforeunload', (e) => { if (dropped.size || items.some((i) => !i.old)) e.preventDefault(); });
+applyLanguage();
+const started = (async () => {
+  busy++; draw();
+  try {
+    await showPreviews();
+    if (canPick) root = (await store((s) => s.get(own))) || null;
+    if (root && (await root.queryPermission({ mode: 'readwrite' })) === 'granted') await readFolder();
+  } catch (e) { root = null; } finally { busy--; draw(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+## Interface: 16001, 16002
+## Title: XP |cffb07dffAtelier|r
+## Notes: A modern experience bar you design yourself: shapes, colors, materials, figures and animations.
+## Notes-deDE: Eine moderne EP-Leiste, die du selbst gestaltest: Formen, Farben, Materialien, Figuren und Animationen.
+## Author: GifStrike
+## Version: 1.2.1
+## OptionalDeps: XPAtelier_Library, GifStrike_Library
+## X-License: PolyForm-Noncommercial-1.0.0
+## IconTexture: Interface\AddOns\XPAtelier\Media\logo.tga
+## SavedVariables: XPAtelierDB
+## SavedVariablesPerCharacter: XPAtelierCharDB
+## AddonCompartmentFunc: XPAtelier_OnCompartmentClick
+## AddonCompartmentFuncOnEnter: XPAtelier_OnCompartmentEnter
+## AddonCompartmentFuncOnLeave: XPAtelier_OnCompartmentLeave
+
+Locales\enUS.lua
+Locales\deDE.lua
+Core\Design.lua
+Core\Themes.lua
+Core\Stats.lua
+Core\Own.lua
+Core\News.lua
+UI\Widgets.lua
+UI\Bar.lua
+UI\Guides.lua
+UI\Studio.lua
+Core\Main.lua

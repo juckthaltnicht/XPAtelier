@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.claude/
+curseforge/
+# Written by dev/build.js
+XPAtelier/Converter/
+XPAtelier/LICENSE.txt

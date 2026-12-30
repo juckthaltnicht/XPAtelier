@@ -1,0 +1,13 @@
+{
+  "name": "xp-atelier",
+  "private": true,
+  "description": "World of Warcraft add-on: an experience bar you design yourself",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "test": "node --test dev/test/addon.test.js dev/test/converter.test.js dev/test/release.test.js",
+    "build": "node dev/build.js",
+    "art": "node dev/art.js",
+    "pictures": "node dev/pictures.js"
+  }
+}
