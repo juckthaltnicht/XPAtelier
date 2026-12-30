@@ -15,7 +15,7 @@ local L = {
 	HINT_themes = "Тема меняет внешний вид. Размер и тексты остаются прежними.",
 
 	THEME_aurora = "Сияние", THEME_classic = "Классика", THEME_minimal = "Минимализм", THEME_dragon = "Пламя дракона", THEME_frost = "Мороз", THEME_slime = "Слизь", THEME_royal = "Королевская", THEME_neon = "Неон", THEME_storm = "Гроза", THEME_night = "Звездная ночь", THEME_candy = "Конфета", THEME_forest = "Лес", THEME_shadow = "Тень", THEME_engine = "Мастерская", THEME_arcade = "Аркада", THEME_rainbow = "Радуга",
-	THEME_lava = "Вулкан", THEME_ocean = "Океан", THEME_sakura = "Сакура", THEME_halloween = "Хеллоуин", THEME_honey = "Мед", THEME_galaxy = "Галактика", THEME_cyber = "Микросхема", THEME_treasure = "Клад пиратов", THEME_wolf = "Волчья стая", THEME_castle = "Замок", THEME_arcane = "Тайная магия", THEME_unicorn = "Единорог", THEME_party = "Вечеринка", THEME_alien = "Вторжение", THEME_desert = "Пустыня", THEME_winter = "Зимний праздник",
+	THEME_lava = "Вулкан", THEME_ocean = "Океан", THEME_sakura = "Сакура", THEME_halloween = "Хеллоуин", THEME_honey = "Мед", THEME_galaxy = "Галактика", THEME_cyber = "Микросхема", THEME_treasure = "Клад пиратов", THEME_wolf = "Волчья стая", THEME_castle = "Замок", THEME_arcane = "Тайная магия", THEME_unicorn = "Единорог", THEME_party = "Вечеринка", THEME_alien = "Вторжение", THEME_desert = "Пустыня", THEME_winter = "Зимний праздник", THEME_panda = "Панда",
 
 	SHAPE = "Форма", SHAPE_square = "Прямая", SHAPE_round = "Круглая", SHAPE_cut = "Срезанная", SHAPE_scoop = "Вогнутая", SHAPE_point = "Острая",
 	SIZE = "Размер", ROUNDING = "Сила формы", WIDTH = "Ширина", HEIGHT = "Высота", TICKS = "Разделить на части",

@@ -1,3 +1,7 @@
+1.5.0
+- New theme: Panda. The bar looks like a bamboo stem, with drifting leaves.
+- The panda figure is redrawn, with big eyes and a stick of bamboo.
+
 1.4.1
 - The link to the converter page is now complete and opens right in the browser, also after a fresh install. If your WoW is not in the usual folder, enter it once on the page "Your pictures".
 

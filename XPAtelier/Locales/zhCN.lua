@@ -15,7 +15,7 @@ local L = {
 	HINT_themes = "主题只改变外观，你的大小和文字保持不变。",
 
 	THEME_aurora = "极光", THEME_classic = "经典", THEME_minimal = "极简", THEME_dragon = "龙焰", THEME_frost = "冰霜", THEME_slime = "软泥", THEME_royal = "皇家", THEME_neon = "霓虹", THEME_storm = "风暴", THEME_night = "星夜", THEME_candy = "糖果", THEME_forest = "森林", THEME_shadow = "暗影", THEME_engine = "工坊", THEME_arcade = "街机", THEME_rainbow = "彩虹",
-	THEME_lava = "火山", THEME_ocean = "海洋", THEME_sakura = "樱花", THEME_halloween = "万圣节", THEME_honey = "蜂蜜", THEME_galaxy = "银河", THEME_cyber = "电路", THEME_treasure = "海盗宝藏", THEME_wolf = "狼群", THEME_castle = "城堡", THEME_arcane = "奥术", THEME_unicorn = "独角兽", THEME_party = "派对", THEME_alien = "入侵", THEME_desert = "沙漠", THEME_winter = "冬日节庆",
+	THEME_lava = "火山", THEME_ocean = "海洋", THEME_sakura = "樱花", THEME_halloween = "万圣节", THEME_honey = "蜂蜜", THEME_galaxy = "银河", THEME_cyber = "电路", THEME_treasure = "海盗宝藏", THEME_wolf = "狼群", THEME_castle = "城堡", THEME_arcane = "奥术", THEME_unicorn = "独角兽", THEME_party = "派对", THEME_alien = "入侵", THEME_desert = "沙漠", THEME_winter = "冬日节庆", THEME_panda = "熊猫",
 
 	SHAPE = "形状", SHAPE_square = "方形", SHAPE_round = "圆角", SHAPE_cut = "切角", SHAPE_scoop = "内凹", SHAPE_point = "尖角",
 	SIZE = "大小", ROUNDING = "形状强度", WIDTH = "宽度", HEIGHT = "高度", TICKS = "分段",

@@ -15,7 +15,7 @@ local L = {
 	HINT_themes = "Un tema cambia el aspecto. Tu tamaño y tus textos se quedan como están.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Clásico", THEME_minimal = "Mínimo", THEME_dragon = "Fuego de dragón", THEME_frost = "Escarcha", THEME_slime = "Moco", THEME_royal = "Real", THEME_neon = "Neón", THEME_storm = "Tormenta", THEME_night = "Noche estrellada", THEME_candy = "Caramelo", THEME_forest = "Bosque", THEME_shadow = "Sombra", THEME_engine = "Taller", THEME_arcade = "Arcade", THEME_rainbow = "Arcoíris",
-	THEME_lava = "Volcán", THEME_ocean = "Océano", THEME_sakura = "Cerezo en flor", THEME_halloween = "Halloween", THEME_honey = "Miel", THEME_galaxy = "Galaxia", THEME_cyber = "Circuito", THEME_treasure = "Tesoro pirata", THEME_wolf = "Manada", THEME_castle = "Castillo", THEME_arcane = "Arcano", THEME_unicorn = "Unicornio", THEME_party = "Fiesta", THEME_alien = "Invasión", THEME_desert = "Desierto", THEME_winter = "Invierno",
+	THEME_lava = "Volcán", THEME_ocean = "Océano", THEME_sakura = "Cerezo en flor", THEME_halloween = "Halloween", THEME_honey = "Miel", THEME_galaxy = "Galaxia", THEME_cyber = "Circuito", THEME_treasure = "Tesoro pirata", THEME_wolf = "Manada", THEME_castle = "Castillo", THEME_arcane = "Arcano", THEME_unicorn = "Unicornio", THEME_party = "Fiesta", THEME_alien = "Invasión", THEME_desert = "Desierto", THEME_winter = "Invierno", THEME_panda = "Panda",
 
 	SHAPE = "Forma", SHAPE_square = "Cuadrada", SHAPE_round = "Redondeada", SHAPE_cut = "Cortada", SHAPE_scoop = "Cóncava", SHAPE_point = "En punta",
 	SIZE = "Tamaño", ROUNDING = "Intensidad de la forma", WIDTH = "Anchura", HEIGHT = "Altura", TICKS = "Dividir en secciones",

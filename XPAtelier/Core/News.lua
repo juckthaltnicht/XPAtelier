@@ -3,6 +3,49 @@ local _, ns = ...
 
 ns.News = {
 	{
+		version = "1.5.0",
+		enUS = {
+			"New theme: Panda. The bar looks like a bamboo stem, with drifting leaves.",
+			"The panda figure is redrawn, with big eyes and a stick of bamboo.",
+		},
+		deDE = {
+			"Neues Design: Panda. Die Leiste sieht aus wie ein Bambusrohr, dazu treiben kleine Blätter.",
+			"Der Panda ist neu gezeichnet, mit großen Augen und einem Bambusstab.",
+		},
+		frFR = {
+			"Nouveau thème : Panda. La barre ressemble à une tige de bambou, avec des feuilles qui flottent.",
+			"Le panda est redessiné, avec de grands yeux et une tige de bambou.",
+		},
+		esES = {
+			"Tema nuevo: Panda. La barra parece una caña de bambú, con hojas que flotan.",
+			"El panda se ha dibujado de nuevo, con ojos grandes y una caña de bambú.",
+		},
+		itIT = {
+			"Nuovo tema: Panda. La barra sembra una canna di bambù, con foglie che fluttuano.",
+			"Il panda è stato ridisegnato, con occhi grandi e una canna di bambù.",
+		},
+		ptBR = {
+			"Novo tema: Panda. A barra parece um caule de bambu, com folhas flutuando.",
+			"O panda foi redesenhado, com olhos grandes e um pedaço de bambu.",
+		},
+		ruRU = {
+			"Новая тема: Панда. Полоса похожа на стебель бамбука, вокруг летают листья.",
+			"Панда нарисована заново: большие глаза и палочка бамбука.",
+		},
+		koKR = {
+			"새 테마: 판다. 경험치 바가 대나무 줄기처럼 보이고 잎이 흩날립니다.",
+			"판다 그림을 새로 그렸습니다. 큰 눈에 대나무를 물고 있습니다.",
+		},
+		zhCN = {
+			"新主题：熊猫。经验条看起来像一根竹子，还有飘动的竹叶。",
+			"重新绘制了熊猫，大大的眼睛，嘴里叼着竹子。",
+		},
+		zhTW = {
+			"新主題：熊貓。經驗條看起來像一根竹子，還有飄動的竹葉。",
+			"重新繪製了熊貓，大大的眼睛，嘴裡叼著竹子。",
+		},
+	},
+	{
 		version = "1.4.1",
 		enUS = {
 			"The link to the converter page is now complete and opens right in the browser, also after a fresh install. If your WoW is not in the usual folder, enter it once on the page \"Your pictures\".",

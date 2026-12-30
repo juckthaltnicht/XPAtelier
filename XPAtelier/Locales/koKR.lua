@@ -15,7 +15,7 @@ local L = {
 	HINT_themes = "테마는 겉모습만 바꿉니다. 크기와 텍스트는 그대로 유지됩니다.",
 
 	THEME_aurora = "오로라", THEME_classic = "클래식", THEME_minimal = "미니멀", THEME_dragon = "용의 불꽃", THEME_frost = "서리", THEME_slime = "슬라임", THEME_royal = "왕실", THEME_neon = "네온", THEME_storm = "폭풍", THEME_night = "별밤", THEME_candy = "사탕", THEME_forest = "숲", THEME_shadow = "그림자", THEME_engine = "공방", THEME_arcade = "오락실", THEME_rainbow = "무지개",
-	THEME_lava = "화산", THEME_ocean = "바다", THEME_sakura = "벚꽃", THEME_halloween = "할로윈", THEME_honey = "꿀", THEME_galaxy = "은하", THEME_cyber = "회로", THEME_treasure = "해적의 보물", THEME_wolf = "늑대 무리", THEME_castle = "성", THEME_arcane = "비전", THEME_unicorn = "유니콘", THEME_party = "파티", THEME_alien = "침공", THEME_desert = "사막", THEME_winter = "겨울 축제",
+	THEME_lava = "화산", THEME_ocean = "바다", THEME_sakura = "벚꽃", THEME_halloween = "할로윈", THEME_honey = "꿀", THEME_galaxy = "은하", THEME_cyber = "회로", THEME_treasure = "해적의 보물", THEME_wolf = "늑대 무리", THEME_castle = "성", THEME_arcane = "비전", THEME_unicorn = "유니콘", THEME_party = "파티", THEME_alien = "침공", THEME_desert = "사막", THEME_winter = "겨울 축제", THEME_panda = "판다",
 
 	SHAPE = "모양", SHAPE_square = "사각", SHAPE_round = "둥근", SHAPE_cut = "깎인", SHAPE_scoop = "오목한", SHAPE_point = "뾰족한",
 	SIZE = "크기", ROUNDING = "모양 강도", WIDTH = "너비", HEIGHT = "높이", TICKS = "구간 나누기",

@@ -16,7 +16,7 @@ ns.L = {
 	HINT_themes = "A theme changes the look. Your size and texts stay as they are.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Classic", THEME_minimal = "Minimal", THEME_dragon = "Dragonfire", THEME_frost = "Frost", THEME_slime = "Slime", THEME_royal = "Royal", THEME_neon = "Neon", THEME_storm = "Storm", THEME_night = "Starry night", THEME_candy = "Candy", THEME_forest = "Forest", THEME_shadow = "Shadow", THEME_engine = "Workshop", THEME_arcade = "Arcade", THEME_rainbow = "Rainbow",
-	THEME_lava = "Volcano", THEME_ocean = "Ocean", THEME_sakura = "Cherry blossom", THEME_halloween = "Halloween", THEME_honey = "Honey", THEME_galaxy = "Galaxy", THEME_cyber = "Circuit", THEME_treasure = "Pirate treasure", THEME_wolf = "Wolf pack", THEME_castle = "Castle", THEME_arcane = "Arcane", THEME_unicorn = "Unicorn", THEME_party = "Party", THEME_alien = "Invasion", THEME_desert = "Desert", THEME_winter = "Winter feast",
+	THEME_lava = "Volcano", THEME_ocean = "Ocean", THEME_sakura = "Cherry blossom", THEME_halloween = "Halloween", THEME_honey = "Honey", THEME_galaxy = "Galaxy", THEME_cyber = "Circuit", THEME_treasure = "Pirate treasure", THEME_wolf = "Wolf pack", THEME_castle = "Castle", THEME_arcane = "Arcane", THEME_unicorn = "Unicorn", THEME_party = "Party", THEME_alien = "Invasion", THEME_desert = "Desert", THEME_winter = "Winter feast", THEME_panda = "Panda",
 
 	SHAPE = "Shape", SHAPE_square = "Square", SHAPE_round = "Rounded", SHAPE_cut = "Cut", SHAPE_scoop = "Scooped", SHAPE_point = "Pointed",
 	SIZE = "Size", ROUNDING = "Strength of the shape", WIDTH = "Width", HEIGHT = "Height", TICKS = "Divide into sections",
