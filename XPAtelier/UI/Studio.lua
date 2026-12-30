@@ -549,7 +549,7 @@ function builders.text(page)
 	for _, id in ipairs(ns.SLOTS) do page:Dropdown(L["POS_" .. id], list(ns.TEXTS, "SHOW_"), get(id), function(v) D:Place(id, v) end) end
 	page:Header(L.FONT)
 	page:Dropdown(L.FONT, function()
-		local t = list(ns.FONTS, "FONT_")()
+		local t = list(ns.LATIN and ns.FONTS or { "default" }, "FONT_")()
 		-- Fonts of other add-ons, if the shared library is there
 		local media = LibStub and LibStub("LibSharedMedia-3.0", true)
 		if media then for _, name in ipairs(media:List("font")) do t[#t + 1] = { "lsm:" .. name, name } end end

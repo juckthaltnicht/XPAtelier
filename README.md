@@ -28,6 +28,7 @@ You choose what goes where, and you can switch every piece of information on or 
 - **The standard experience bar of WoW** is hidden, and one switch brings it back
 - **Guide lines** that help you to line up the bar with the screen and the rest of your interface
 - **Share codes** to give your design to friends
+- **10 languages**: English, German, French, Spanish, Italian, Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese
 
 | | |
 | --- | --- |

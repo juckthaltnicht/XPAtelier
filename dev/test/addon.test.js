@@ -47,7 +47,8 @@ test('window opens once after the installation, the news after an update, never 
   const n = client({ greet: true, saved: '{ seen = "0.1" }' }); n.combat = true; n.start(); n.wait(6); assert.ok(!shown(n)); n.combat = false; n.wait(4); assert.equal(lua(n, 'return ns.UI.page'), 'news');
 });
 
-for (const locale of ['enUS', 'deDE']) test(locale + ': every page opens, all texts fit', () => {
+const LOCALES = ['deDE', 'frFR', 'esES', 'esMX', 'itIT', 'ptBR', 'ptPT', 'ruRU', 'koKR', 'zhCN', 'zhTW'];
+for (const locale of ['enUS', ...LOCALES]) test(locale + ': every page opens, all texts fit', () => {
   const w = up({ locale }); lua(w, 'for i = 1, 3 do table.insert(ns.db.saved, { name = "A design with a fairly long name " .. i, design = ns.Design:Clean({}) }) end');
   for (const p of PAGES) { lua(w, `ns.UI.Open("${p}")`); w.wait(0.2); assert.deepEqual(w.overflow(win(w)), [], p); }
   lua(w, 'ns.Design:Apply({ figL = "a:cat", particle = "snow", classColor = true })'); for (const p of ['figure', 'motion', 'color']) { lua(w, `ns.UI.Open("${p}")`); w.wait(0.2); assert.deepEqual(w.overflow(win(w)), [], p); }
@@ -110,8 +111,10 @@ test('locked: clicks go through, details stay; the bar of the game is left alone
 test('nothing runs while nothing moves', () => { const w = up(); lua(w, 'ns.Design:UseTheme(ns.THEMES[2])'); w.wait(2); const bar = lua(w, 'return ns.bar'); assert.equal((bar.scripts.OnUpdate || []).length, 0); w.gain(100); assert.equal(bar.scripts.OnUpdate.length, 1); w.wait(4); assert.equal((bar.scripts.OnUpdate || []).length, 0); });
 
 test('translations: same keys, same placeholders, everything used exists', () => {
-  const read = (l) => { const w = client({ locale: l }); return new Map([...w.get('L').m].map(([k, v]) => [k, v])); }, en = read('enUS'), de = read('deDE'); assert.deepEqual([...de.keys()].sort(), [...en.keys()].sort());
-  const own = new Set(fs.readFileSync(path.join(ADDON, 'Locales/deDE.lua'), 'utf8').match(/\b[A-Z][A-Za-z0-9_]*(?= = ")/g)); for (const [k, v] of en) { assert.deepEqual((de.get(k).match(/%[ds]/g) || []), (v.match(/%[ds]/g) || []), k); if (!own.has(k)) assert.match(k, /^FONT_/, 'not translated: ' + k); }
+  const read = (l) => { const w = client({ locale: l }); return new Map([...w.get('L').m].map(([k, v]) => [k, v])); }, en = read('enUS');
+  for (const l of LOCALES) { const de = read(l), file = { esMX: 'esES', ptPT: 'ptBR' }[l] || l; assert.deepEqual([...de.keys()].sort(), [...en.keys()].sort());
+  const own = new Set(fs.readFileSync(path.join(ADDON, 'Locales/' + file + '.lua'), 'utf8').match(/\b[A-Z][A-Za-z0-9_]*(?= = ")/g)); for (const [k, v] of en) { assert.deepEqual((de.get(k).match(/%[ds]/g) || []), (v.match(/%[ds]/g) || []), k); if (!own.has(k)) assert.match(k, /^FONT_/, 'not translated: ' + l + ' ' + k); }
+  assert.notEqual(de.get('PAGE_shape') + de.get('WIDTH'), en.get('PAGE_shape') + en.get('WIDTH'), l); const w = client({ locale: l }); w.lua(bytes('local _, ns = ... for _, e in ipairs(ns.News) do assert(ns.NewsLines(e) ~= e.enUS and #ns.NewsLines(e) == #e.enUS) end')); }
   const src = ['Core/Main', 'Core/Stats', 'UI/Guides', 'UI/Studio', 'UI/Bar'].map((f) => fs.readFileSync(path.join(ADDON, f + '.lua'), 'utf8')).join('\n'); for (const m of src.matchAll(/\bL\.([A-Za-z_0-9]+)/g)) assert.ok(en.has(m[1]), 'missing text ' + m[1]);
 });
 
@@ -119,7 +122,7 @@ test('rules of Blizzard and CurseForge: readable, no chat, no adverts, no links,
   const toc = fs.readFileSync(path.join(ADDON, 'XPAtelier.toc'), 'utf8'); assert.match(toc, /^## Interface: 16001/); const v = toc.match(/^## Version: (\S+)/m)[1];
   assert.equal(fs.readFileSync(path.join(ADDON, 'CHANGELOG.txt'), 'utf8').split(/\r?\n/)[0], v); assert.equal(fs.readFileSync(path.join(ADDON, 'README.txt'), 'utf8').split(/\r?\n/)[0], 'XP Atelier ' + v); const w = up(); assert.equal(lua(w, 'return ns.News[1].version'), v);
   const files = []; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name)))); walk(ADDON);
-  for (const f of files) { assert.match(f, /\.(lua|toc|tga|txt|html)$/); if (!/\.lua$/.test(f)) continue; const s = fs.readFileSync(f, 'utf8').replace(/\bDATABASE = "https:\/\/www\.wowhead\.com\/forever\/(de\/)?npcs"/, ''); assert.doesNotMatch(s, /loadstring|RunScript|SendChatMessage|SendAddonMessage|https?:|donat|paypal|patreon|ko-fi|SecureAction|CastSpell/i, f); assert.ok(Math.max(...s.split('\n').map((l) => l.length)) < 2600, f); }
+  for (const f of files) { assert.match(f, /\.(lua|toc|tga|txt|html)$/); if (!/\.lua$/.test(f)) continue; const s = fs.readFileSync(f, 'utf8').replace(/\bDATABASE = "https:\/\/www\.wowhead\.com\/forever\/([a-z]{2}\/)?npcs"/, ''); assert.doesNotMatch(s, /loadstring|RunScript|SendChatMessage|SendAddonMessage|https?:|donat|paypal|patreon|ko-fi|SecureAction|CastSpell/i, f); assert.ok(Math.max(...s.split('\n').map((l) => l.length)) < 2600, f); }
 });
 
 test('guide lines: snaps to the center, the edges and other frames, Shift moves freely', () => {

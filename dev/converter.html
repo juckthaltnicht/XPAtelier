@@ -105,7 +105,7 @@ let dropped = new Set(); // files of removed entries, deleted on the next save
 
 const t = (k, v) => { let s = T[lang][k]; for (const x in v || {}) s = s.replace('{' + x + '}', () => v[x]); return s; };
 function applyLanguage() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang === 'zhCN' ? 'zh-Hans' : lang === 'zhTW' ? 'zh-Hant' : lang;
   document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll('[data-p]').forEach((e) => { e.placeholder = t(e.dataset.p); e.setAttribute('aria-label', t(e.dataset.p)); });
   draw();
@@ -113,7 +113,7 @@ function applyLanguage() {
 for (const k in NAMES) $('lang').add(new Option(NAMES[k], k));
 {
   const n = navigator.language || 'en';
-  lang = T[n.slice(0, 2)] ? n.slice(0, 2) : 'en';
+  lang = /^zh/i.test(n) ? (/tw|hk|mo|hant/i.test(n) ? 'zhTW' : 'zhCN') : T[n.slice(0, 2)] ? n.slice(0, 2) : 'en';
   $('lang').value = lang;
 }
 $('lang').onchange = () => { lang = $('lang').value; applyLanguage(); };

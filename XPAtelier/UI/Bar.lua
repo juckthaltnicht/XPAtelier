@@ -39,9 +39,11 @@ local function hsv(h)
 end
 
 local FONT_FILES = { friz = "Fonts\\FRIZQT__.TTF", arial = "Fonts\\ARIALN.TTF", morpheus = "Fonts\\MORPHEUS.TTF", skurri = "Fonts\\SKURRI.TTF" }
+-- These files have no letters for Russian, Korean and Chinese. The game's standard font does.
+ns.LATIN = not ({ ruRU = true, koKR = true, zhCN = true, zhTW = true })[GetLocale()]
 local OUTLINES = { shadow = "", none = "", thin = "OUTLINE", thick = "THICKOUTLINE" }
 function ns.SetFont(fs, design, size)
-	local file, flags = FONT_FILES[design.font], OUTLINES[design.outline] or ""
+	local file, flags = ns.LATIN and FONT_FILES[design.font], OUTLINES[design.outline] or ""
 	local name = design.font:match("^lsm:(.+)$")
 	local media = name and LibStub and LibStub("LibSharedMedia-3.0", true)
 	if media then file = media:Fetch("font", name, true) end
