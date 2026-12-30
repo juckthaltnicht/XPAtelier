@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Un thème change l'apparence. Votre taille et vos textes restent tels quels.",
 
 	THEME_aurora = "Aurore", THEME_classic = "Classique", THEME_minimal = "Minimal", THEME_dragon = "Feu de dragon", THEME_frost = "Givre", THEME_slime = "Gelée", THEME_royal = "Royal", THEME_neon = "Néon", THEME_storm = "Orage", THEME_night = "Nuit étoilée", THEME_candy = "Bonbon", THEME_forest = "Forêt", THEME_shadow = "Ombre", THEME_engine = "Atelier", THEME_arcade = "Arcade", THEME_rainbow = "Arc-en-ciel",
+	THEME_lava = "Volcan", THEME_ocean = "Océan", THEME_sakura = "Cerisier", THEME_halloween = "Halloween", THEME_honey = "Miel", THEME_galaxy = "Galaxie", THEME_cyber = "Circuit", THEME_treasure = "Trésor pirate", THEME_wolf = "Meute", THEME_castle = "Château", THEME_arcane = "Arcanes", THEME_unicorn = "Licorne", THEME_party = "Fête", THEME_alien = "Invasion", THEME_desert = "Désert", THEME_winter = "Fête d'hiver",
 
 	SHAPE = "Forme", SHAPE_square = "Carrée", SHAPE_round = "Arrondie", SHAPE_cut = "Biseautée", SHAPE_scoop = "Creusée", SHAPE_point = "Pointue",
 	SIZE = "Taille", ROUNDING = "Intensité de la forme", WIDTH = "Largeur", HEIGHT = "Hauteur", TICKS = "Diviser en sections",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Palettes", OWN_COLORS = "Vos couleurs", FILL1 = "Expérience, début", FILL2 = "Expérience, fin", QUEST = "Quêtes terminées", RESTED = "Repos", BG = "Arrière-plan", TEXTCOLOR = "Texte", OPACITY = "Opacité", CLASSCOLOR = "Utiliser la couleur de ma classe",
 
 	MATERIAL = "Matière", FILL_flat = "Uni", FILL_smooth = "Doux", FILL_gloss = "Brillant", FILL_glass = "Verre", FILL_satin = "Satin", FILL_metal = "Métal", FILL_liquid = "Liquide", FILL_clouds = "Brume", FILL_stars = "Étoiles", FILL_plasma = "Éclairs", FILL_crystal = "Cristal", FILL_scales = "Écailles de dragon", FILL_stripes = "Rayures", FILL_carbon = "Carbone", FILL_pixel = "Pixels",
+	FILL_lava = "Lave", FILL_waves = "Vagues", FILL_honey = "Alvéoles", FILL_wood = "Bois", FILL_marble = "Marbre", FILL_bricks = "Briques", FILL_circuit = "Circuit", FILL_zigzag = "Zigzag", FILL_dots = "Points", FILL_nebula = "Galaxie",
 	SHEEN = "Reflet en haut", SPARK = "Lumière à la pointe",
 
 	BORDER = "Bordure", THICKNESS = "Épaisseur", COLOR = "Couleur", SHADOW = "Ombre", STRENGTH = "Intensité", MOVE_Y = "Haut ou bas", GLOW = "Lueur",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Utiliser vos images", OWN_EMPTY = "Pas encore d'images. Les GIF de l'add-on GifStrike apparaissent aussi ici.", NONE_OWN = "Aucune", OWN_SHARE = "Les codes de partage ne contiennent pas vos images. Vos amis voient une matière simple à la place.",
 	FIT = "Adapter à la barre", FIT_tile = "Côte à côte", FIT_cover = "Recadrer", FIT_stretch = "Étirer", FIT_POS = "Partie de l'image",
 	MOVE_none = "Aucun", MOVE_bob = "Flotter", MOVE_breathe = "Respirer", MOVE_wiggle = "Balancer", MOVE_spin = "Tourner", MOVE_jump = "Sauter",
+	MOVE_swing = "Pendule", MOVE_flip = "Retourner", MOVE_dance = "Danser", MOVE_circle = "Tourner en rond", MOVE_heartbeat = "Battement", MOVE_shake = "Trembler",
 
 	MOTION = "La barre", FLOW = "Matière en mouvement", SHINE = "Lumière qui passe", PULSE = "Lueur pulsée", RAINBOW = "Arc-en-ciel", PARTICLES = "Particules",
+	ORBIT = "Lumière sur le bord", TRAIL = "Étincelles au bout", FLICKER = "Lueur vacillante", QUESTPULSE = "Quêtes pulsées",
 	PARTICLE_none = "Aucune", PARTICLE_bubble = "Bulles", PARTICLE_dot = "Braises", PARTICLE_spark4 = "Étincelles", PARTICLE_star = "Étoiles", PARTICLE_heart = "Cœurs", PARTICLE_snow = "Neige", PARTICLE_leaf = "Feuilles",
+	PARTICLE_petal = "Pétales", PARTICLE_flame = "Flammes", PARTICLE_rain = "Pluie", PARTICLE_note = "Notes", PARTICLE_confetti = "Confettis", PARTICLE_bat = "Chauves-souris", PARTICLE_rune = "Runes", PARTICLE_smoke = "Fumée",
 	AMOUNT = "Quantité", SPEED = "Vitesse", EVENTS = "Quand vous gagnez de l'expérience", GAINTEXT = "Afficher le montant au-dessus de la barre", GAINFLASH = "Éclat lumineux", LEVELBURST = "Feu d'artifice au changement de niveau",
 
 	WHAT = "Afficher ou masquer", NO_PLACE = "Les neuf emplacements sont pris. Réglez d'abord l'un d'eux sur « Rien ».",

@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Ein Design ändert die Optik. Deine Größe und deine Texte bleiben, wie sie sind.",
 
 	THEME_aurora = "Polarlicht", THEME_classic = "Klassisch", THEME_minimal = "Minimal", THEME_dragon = "Drachenfeuer", THEME_frost = "Frost", THEME_slime = "Schleim", THEME_royal = "Königlich", THEME_neon = "Neon", THEME_storm = "Gewitter", THEME_night = "Sternennacht", THEME_candy = "Bonbon", THEME_forest = "Wald", THEME_shadow = "Schatten", THEME_engine = "Werkstatt", THEME_arcade = "Arcade", THEME_rainbow = "Regenbogen",
+	THEME_lava = "Vulkan", THEME_ocean = "Ozean", THEME_sakura = "Kirschblüte", THEME_halloween = "Halloween", THEME_honey = "Honig", THEME_galaxy = "Galaxie", THEME_cyber = "Schaltkreis", THEME_treasure = "Piratenschatz", THEME_wolf = "Wolfsrudel", THEME_castle = "Burg", THEME_arcane = "Arkan", THEME_unicorn = "Einhorn", THEME_party = "Party", THEME_alien = "Invasion", THEME_desert = "Wüste", THEME_winter = "Winterfest",
 
 	SHAPE = "Form", SHAPE_square = "Eckig", SHAPE_round = "Rund", SHAPE_cut = "Schräg", SHAPE_scoop = "Gewölbt", SHAPE_point = "Spitz",
 	SIZE = "Größe", ROUNDING = "Stärke der Form", WIDTH = "Breite", HEIGHT = "Höhe", TICKS = "In Abschnitte teilen",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Farbsets", OWN_COLORS = "Eigene Farben", FILL1 = "Erfahrung, Anfang", FILL2 = "Erfahrung, Ende", QUEST = "Abgeschlossene Quests", RESTED = "Erholt", BG = "Hintergrund", TEXTCOLOR = "Text", OPACITY = "Deckkraft", CLASSCOLOR = "Meine Klassenfarbe verwenden",
 
 	MATERIAL = "Material", FILL_flat = "Glatt", FILL_smooth = "Weich", FILL_gloss = "Glanz", FILL_glass = "Glas", FILL_satin = "Satin", FILL_metal = "Metall", FILL_liquid = "Flüssig", FILL_clouds = "Nebel", FILL_stars = "Sterne", FILL_plasma = "Blitze", FILL_crystal = "Kristall", FILL_scales = "Drachenschuppen", FILL_stripes = "Streifen", FILL_carbon = "Carbon", FILL_pixel = "Pixel",
+	FILL_lava = "Lava", FILL_waves = "Wellen", FILL_honey = "Waben", FILL_wood = "Holz", FILL_marble = "Marmor", FILL_bricks = "Ziegel", FILL_circuit = "Schaltkreis", FILL_zigzag = "Zickzack", FILL_dots = "Punkte", FILL_nebula = "Galaxie",
 	SHEEN = "Glanz oben", SPARK = "Licht an der Spitze",
 
 	BORDER = "Rahmen", THICKNESS = "Dicke", COLOR = "Farbe", SHADOW = "Schatten", STRENGTH = "Stärke", MOVE_Y = "Hoch oder runter", GLOW = "Leuchten",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Deine Bilder verwenden", OWN_EMPTY = "Noch keine Bilder. Auch GIFs aus dem Add-on GifStrike erscheinen hier.", NONE_OWN = "Keins", OWN_SHARE = "Codes zum Teilen enthalten deine Bilder nicht. Freunde sehen stattdessen ein schlichtes Material.",
 	FIT = "In die Leiste einpassen", FIT_tile = "Nebeneinander", FIT_cover = "Zuschneiden", FIT_stretch = "Strecken", FIT_POS = "Bildausschnitt",
 	MOVE_none = "Keine", MOVE_bob = "Schweben", MOVE_breathe = "Atmen", MOVE_wiggle = "Wiegen", MOVE_spin = "Drehen", MOVE_jump = "Hüpfen",
+	MOVE_swing = "Schaukeln", MOVE_flip = "Wenden", MOVE_dance = "Tanzen", MOVE_circle = "Kreisen", MOVE_heartbeat = "Herzschlag", MOVE_shake = "Zittern",
 
 	MOTION = "Die Leiste", FLOW = "Fließendes Material", SHINE = "Lichtstreifen", PULSE = "Pulsierendes Leuchten", RAINBOW = "Regenbogen", PARTICLES = "Partikel",
+	ORBIT = "Licht am Rand entlang", TRAIL = "Funken am Ende", FLICKER = "Flackerndes Leuchten", QUESTPULSE = "Pulsierende Quests",
 	PARTICLE_none = "Keine", PARTICLE_bubble = "Blasen", PARTICLE_dot = "Funken", PARTICLE_spark4 = "Glitzer", PARTICLE_star = "Sterne", PARTICLE_heart = "Herzen", PARTICLE_snow = "Schnee", PARTICLE_leaf = "Blätter",
+	PARTICLE_petal = "Blüten", PARTICLE_flame = "Flammen", PARTICLE_rain = "Regen", PARTICLE_note = "Noten", PARTICLE_confetti = "Konfetti", PARTICLE_bat = "Fledermäuse", PARTICLE_rune = "Runen", PARTICLE_smoke = "Rauch",
 	AMOUNT = "Menge", SPEED = "Tempo", EVENTS = "Wenn du Erfahrung bekommst", GAINTEXT = "Menge über der Leiste zeigen", GAINFLASH = "Aufleuchten", LEVELBURST = "Feuerwerk beim Levelaufstieg",
 
 	WHAT = "Ein- und ausblenden", NO_PLACE = "Alle neun Stellen sind belegt. Stell zuerst eine davon auf „Nichts“.",

@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "主題只改變外觀，你的大小和文字維持不變。",
 
 	THEME_aurora = "極光", THEME_classic = "經典", THEME_minimal = "極簡", THEME_dragon = "龍焰", THEME_frost = "冰霜", THEME_slime = "軟泥", THEME_royal = "皇家", THEME_neon = "霓虹", THEME_storm = "風暴", THEME_night = "星夜", THEME_candy = "糖果", THEME_forest = "森林", THEME_shadow = "暗影", THEME_engine = "工坊", THEME_arcade = "街機", THEME_rainbow = "彩虹",
+	THEME_lava = "火山", THEME_ocean = "海洋", THEME_sakura = "櫻花", THEME_halloween = "萬聖節", THEME_honey = "蜂蜜", THEME_galaxy = "銀河", THEME_cyber = "電路", THEME_treasure = "海盜寶藏", THEME_wolf = "狼群", THEME_castle = "城堡", THEME_arcane = "秘法", THEME_unicorn = "獨角獸", THEME_party = "派對", THEME_alien = "入侵", THEME_desert = "沙漠", THEME_winter = "冬日節慶",
 
 	SHAPE = "形狀", SHAPE_square = "方形", SHAPE_round = "圓角", SHAPE_cut = "切角", SHAPE_scoop = "內凹", SHAPE_point = "尖角",
 	SIZE = "大小", ROUNDING = "形狀強度", WIDTH = "寬度", HEIGHT = "高度", TICKS = "分段",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "配色", OWN_COLORS = "自訂顏色", FILL1 = "經驗，起點", FILL2 = "經驗，終點", QUEST = "已完成的任務", RESTED = "休息", BG = "背景", TEXTCOLOR = "文字", OPACITY = "不透明度", CLASSCOLOR = "使用我的職業顏色",
 
 	MATERIAL = "材質", FILL_flat = "純色", FILL_smooth = "柔和", FILL_gloss = "光澤", FILL_glass = "玻璃", FILL_satin = "緞面", FILL_metal = "金屬", FILL_liquid = "液體", FILL_clouds = "薄霧", FILL_stars = "星星", FILL_plasma = "閃電", FILL_crystal = "水晶", FILL_scales = "龍鱗", FILL_stripes = "條紋", FILL_carbon = "碳纖維", FILL_pixel = "像素",
+	FILL_lava = "熔岩", FILL_waves = "波浪", FILL_honey = "蜂巢", FILL_wood = "木材", FILL_marble = "大理石", FILL_bricks = "磚塊", FILL_circuit = "電路", FILL_zigzag = "鋸齒", FILL_dots = "圓點", FILL_nebula = "銀河",
 	SHEEN = "頂部光澤", SPARK = "末端亮光",
 
 	BORDER = "邊框", THICKNESS = "粗細", COLOR = "顏色", SHADOW = "陰影", STRENGTH = "強度", MOVE_Y = "上下位置", GLOW = "光暈",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "使用我的圖片", OWN_EMPTY = "還沒有圖片。GifStrike 插件中的 GIF 也會顯示在這裡。", NONE_OWN = "無", OWN_SHARE = "分享代碼不包含你的圖片。朋友看到的是普通材質。",
 	FIT = "配合經驗條", FIT_tile = "並排", FIT_cover = "裁切", FIT_stretch = "拉伸", FIT_POS = "顯示部分",
 	MOVE_none = "無", MOVE_bob = "漂浮", MOVE_breathe = "呼吸", MOVE_wiggle = "搖擺", MOVE_spin = "旋轉", MOVE_jump = "跳躍",
+	MOVE_swing = "擺盪", MOVE_flip = "翻轉", MOVE_dance = "跳舞", MOVE_circle = "繞圈", MOVE_heartbeat = "心跳", MOVE_shake = "顫抖",
 
 	MOTION = "經驗條", FLOW = "流動的材質", SHINE = "掠過的光", PULSE = "脈動光暈", RAINBOW = "彩虹", PARTICLES = "粒子",
+	ORBIT = "環繞邊緣的光", TRAIL = "末端的火花", FLICKER = "搖曳的光暈", QUESTPULSE = "脈動的任務",
 	PARTICLE_none = "無", PARTICLE_bubble = "氣泡", PARTICLE_dot = "火花", PARTICLE_spark4 = "閃光", PARTICLE_star = "星星", PARTICLE_heart = "愛心", PARTICLE_snow = "雪花", PARTICLE_leaf = "樹葉",
+	PARTICLE_petal = "花瓣", PARTICLE_flame = "火焰", PARTICLE_rain = "雨", PARTICLE_note = "音符", PARTICLE_confetti = "彩紙", PARTICLE_bat = "蝙蝠", PARTICLE_rune = "符文", PARTICLE_smoke = "煙霧",
 	AMOUNT = "數量", SPEED = "速度", EVENTS = "獲得經驗時", GAINTEXT = "在經驗條上方顯示數值", GAINFLASH = "閃亮", LEVELBURST = "升級時放煙火",
 
 	WHAT = "顯示或隱藏", NO_PLACE = "九個位置都已佔用。請先把其中一個設為「不顯示」。",

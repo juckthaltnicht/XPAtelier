@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Тема меняет внешний вид. Размер и тексты остаются прежними.",
 
 	THEME_aurora = "Сияние", THEME_classic = "Классика", THEME_minimal = "Минимализм", THEME_dragon = "Пламя дракона", THEME_frost = "Мороз", THEME_slime = "Слизь", THEME_royal = "Королевская", THEME_neon = "Неон", THEME_storm = "Гроза", THEME_night = "Звездная ночь", THEME_candy = "Конфета", THEME_forest = "Лес", THEME_shadow = "Тень", THEME_engine = "Мастерская", THEME_arcade = "Аркада", THEME_rainbow = "Радуга",
+	THEME_lava = "Вулкан", THEME_ocean = "Океан", THEME_sakura = "Сакура", THEME_halloween = "Хеллоуин", THEME_honey = "Мед", THEME_galaxy = "Галактика", THEME_cyber = "Микросхема", THEME_treasure = "Клад пиратов", THEME_wolf = "Волчья стая", THEME_castle = "Замок", THEME_arcane = "Тайная магия", THEME_unicorn = "Единорог", THEME_party = "Вечеринка", THEME_alien = "Вторжение", THEME_desert = "Пустыня", THEME_winter = "Зимний праздник",
 
 	SHAPE = "Форма", SHAPE_square = "Прямая", SHAPE_round = "Круглая", SHAPE_cut = "Срезанная", SHAPE_scoop = "Вогнутая", SHAPE_point = "Острая",
 	SIZE = "Размер", ROUNDING = "Сила формы", WIDTH = "Ширина", HEIGHT = "Высота", TICKS = "Разделить на части",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Наборы цветов", OWN_COLORS = "Свои цвета", FILL1 = "Опыт, начало", FILL2 = "Опыт, конец", QUEST = "Выполненные задания", RESTED = "Отдых", BG = "Фон", TEXTCOLOR = "Текст", OPACITY = "Непрозрачность", CLASSCOLOR = "Цвет моего класса",
 
 	MATERIAL = "Материал", FILL_flat = "Гладкий", FILL_smooth = "Мягкий", FILL_gloss = "Глянец", FILL_glass = "Стекло", FILL_satin = "Атлас", FILL_metal = "Металл", FILL_liquid = "Жидкость", FILL_clouds = "Туман", FILL_stars = "Звезды", FILL_plasma = "Молнии", FILL_crystal = "Кристалл", FILL_scales = "Чешуя дракона", FILL_stripes = "Полосы", FILL_carbon = "Карбон", FILL_pixel = "Пиксели",
+	FILL_lava = "Лава", FILL_waves = "Волны", FILL_honey = "Соты", FILL_wood = "Дерево", FILL_marble = "Мрамор", FILL_bricks = "Кирпичи", FILL_circuit = "Микросхема", FILL_zigzag = "Зигзаг", FILL_dots = "Точки", FILL_nebula = "Галактика",
 	SHEEN = "Блеск сверху", SPARK = "Свет на конце",
 
 	BORDER = "Рамка", THICKNESS = "Толщина", COLOR = "Цвет", SHADOW = "Тень", STRENGTH = "Сила", MOVE_Y = "Вверх или вниз", GLOW = "Свечение",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Использовать свои картинки", OWN_EMPTY = "Картинок пока нет. GIF из аддона GifStrike тоже появляются здесь.", NONE_OWN = "Нет", OWN_SHARE = "Коды для друзей не содержат ваших картинок. Вместо них друзья видят простой материал.",
 	FIT = "Как вписать в полосу", FIT_tile = "Рядом", FIT_cover = "Обрезать", FIT_stretch = "Растянуть", FIT_POS = "Часть картинки",
 	MOVE_none = "Нет", MOVE_bob = "Парить", MOVE_breathe = "Дышать", MOVE_wiggle = "Качаться", MOVE_spin = "Вращаться", MOVE_jump = "Прыгать",
+	MOVE_swing = "Раскачиваться", MOVE_flip = "Переворот", MOVE_dance = "Танцевать", MOVE_circle = "Кружить", MOVE_heartbeat = "Сердцебиение", MOVE_shake = "Дрожать",
 
 	MOTION = "Полоса", FLOW = "Движущийся материал", SHINE = "Пробегающий свет", PULSE = "Пульсирующее свечение", RAINBOW = "Радуга", PARTICLES = "Частицы",
+	ORBIT = "Свет по краю", TRAIL = "Искры на конце", FLICKER = "Мерцающее свечение", QUESTPULSE = "Пульсация заданий",
 	PARTICLE_none = "Нет", PARTICLE_bubble = "Пузыри", PARTICLE_dot = "Искры", PARTICLE_spark4 = "Блестки", PARTICLE_star = "Звезды", PARTICLE_heart = "Сердца", PARTICLE_snow = "Снег", PARTICLE_leaf = "Листья",
+	PARTICLE_petal = "Лепестки", PARTICLE_flame = "Пламя", PARTICLE_rain = "Дождь", PARTICLE_note = "Ноты", PARTICLE_confetti = "Конфетти", PARTICLE_bat = "Летучие мыши", PARTICLE_rune = "Руны", PARTICLE_smoke = "Дым",
 	AMOUNT = "Количество", SPEED = "Скорость", EVENTS = "Когда вы получаете опыт", GAINTEXT = "Показывать количество над полосой", GAINFLASH = "Вспышка", LEVELBURST = "Фейерверк при новом уровне",
 
 	WHAT = "Показать или скрыть", NO_PLACE = "Все девять мест заняты. Сначала выберите для одного из них «Ничего».",

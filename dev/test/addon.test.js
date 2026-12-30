@@ -66,8 +66,25 @@ test('every button, switch, tile, slider and menu can be used', () => {
 test('every look in every shape and size can be drawn and moves without errors', () => {
   const w = up(); const n = lua(w, 'return #ns.THEMES');
   for (let i = 1; i <= n; i++) { lua(w, `ns.Design:UseTheme(ns.THEMES[${i}])`); w.wait(0.6); lua(w, 'ns.bar:Gain(100) ns.bar:Burst()'); w.wait(1); w.scene(); }
-  for (const s of ['square', 'round', 'cut', 'scoop', 'point']) for (const r of [0, 5, 35, 100]) for (const h of [6, 34, 80]) for (const b of [0, 8]) { lua(w, `ns.Design:Apply({ shape = "${s}", rounding = ${r}, height = ${h}, border = ${b} })`); w.wait(0.1); w.scene(); }
-  for (const list of ['MOVES', 'FIGURES', 'MODELS', 'PARTICLES', 'FILLS']) for (let i = 1; i <= lua(w, `return #ns.${list}`); i++) { lua(w, `local v = ns.${list}[${i}] ns.Design:Apply(({ MOVES = { figLMove = v, figRMove = v }, FIGURES = { figL = "a:" .. v }, MODELS = { figR = "m:" .. v }, PARTICLES = { particle = v }, FILLS = { fill = v } }).${list})`); w.wait(0.3); }
+  for (const s of ['square', 'round', 'cut', 'scoop', 'point']) for (const r of [0, 5, 35, 100]) for (const h of [6, 34, 80]) for (const b of [0, 8]) { lua(w, `ns.Design:Apply({ shape = "${s}", rounding = ${r}, height = ${h}, border = ${b}, orbit = 60, trail = 100, flicker = 80, questPulse = 50, glow = 9 })`); w.wait(0.1); w.scene(); }
+  for (const list of ['BURSTS', 'MOVES', 'FIGURES', 'MODELS', 'PARTICLES', 'FILLS']) for (let i = 1; i <= lua(w, `return #ns.${list}`); i++) { lua(w, `local v = ns.${list}[${i}] ns.Design:Apply(({ BURSTS = { burst = v }, MOVES = { figLMove = v, figRMove = v }, FIGURES = { figL = "a:" .. v }, MODELS = { figR = "m:" .. v }, PARTICLES = { particle = v }, FILLS = { fill = v } }).${list}) ns.bar:Burst()`); w.wait(0.3); w.scene(); }
+});
+
+test('the light runs along the edge, and nothing runs after a figure stops', () => {
+  const w = up(); lua(w, 'ns.Design:UseTheme(ns.THEMES[2])');
+  for (const s of ['square', 'round', 'cut', 'scoop', 'point']) {
+    lua(w, `ns.Design:Apply({ shape = "${s}", rounding = 100, width = 400, height = 40, border = 2, orbit = 100 })`); const seen = new Set();
+    for (let i = 0; i < 12; i++) {
+      w.wait(0.4); const ops = w.scene(), bg = ops.find((o) => Math.round(o.r[2]) === 400 && Math.round(o.r[3]) === 40), dots = ops.filter((o) => /fx.dot/.test(o.tex || '')); assert.equal(dots.length, 16, s);
+      for (const o of dots) {
+        const x = Math.abs(o.r[0] + o.r[2] / 2 - bg.r[0] - 200), y = Math.abs(o.r[1] + o.r[3] / 2 - bg.r[1] - 20), where = `${s} ${x} ${y}`; seen.add(Math.round(x)); assert.ok(x < 201.1 && y < 21.1, where);
+        if (x < 180) assert.ok(y > 20.9, where); else if (s === 'round') assert.ok(Math.abs(Math.hypot(x - 181, y - 1) - 20) < 0.8, where);
+      }
+    }
+    assert.ok(seen.size > 40, s);
+  }
+  lua(w, 'ns.Design:Apply({ orbit = 0, flow = 0, figL = "a:wolf", figLMove = "circle" })'); w.wait(1); assert.equal(lua(w, 'return ns.bar').scripts.OnUpdate.length, 1); lua(w, 'ns.Design:Set("figLMove", "none")'); w.wait(2);
+  assert.equal((lua(w, 'return ns.bar').scripts.OnUpdate || []).length, 0);
 });
 
 test('themes and default values are valid', () => {

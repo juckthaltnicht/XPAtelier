@@ -13,7 +13,7 @@
 ## Notes-zhCN: 由你自己设计的现代经验条：形状、颜色、材质、小装饰和动画。
 ## Notes-zhTW: 由你自己設計的現代經驗條：形狀、顏色、材質、小裝飾和動畫。
 ## Author: GifStrike
-## Version: 1.3.0
+## Version: 1.4.0
 ## OptionalDeps: XPAtelier_Library, GifStrike_Library
 ## X-License: PolyForm-Noncommercial-1.0.0
 ## IconTexture: Interface\AddOns\XPAtelier\Media\logo.tga

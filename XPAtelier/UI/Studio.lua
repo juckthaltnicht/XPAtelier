@@ -489,6 +489,10 @@ function builders.motion(page)
 	page:Option(L.SHINE, "shine")
 	page:Option(L.PULSE, "pulse", function() return D.current.glow > 0 end)
 	page:Option(L.RAINBOW, "rainbow")
+	page:Option(L.ORBIT, "orbit")
+	page:Option(L.TRAIL, "trail")
+	page:Option(L.FLICKER, "flicker", function() return D.current.glow > 0 end)
+	page:Option(L.QUESTPULSE, "questPulse")
 	page:Header(L.PARTICLES)
 	page:Tiles({
 		items = ns.PARTICLES, columns = 8, height = 68,
@@ -513,6 +517,18 @@ function builders.motion(page)
 	page:Toggle(L.GAINTEXT, nil, get("gainText"), set("gainText"))
 	page:Toggle(L.GAINFLASH, nil, get("gainFlash"), set("gainFlash"))
 	page:Toggle(L.LEVELBURST, nil, get("levelBurst"), set("levelBurst"))
+	page:Tiles({
+		items = ns.BURSTS, columns = 8, height = 68,
+		text = function(id) return L["PARTICLE_" .. id] end,
+		draw = function(tile, id)
+			local t = tile:CreateTexture(nil, "ARTWORK")
+			t:SetTexture(ns.MEDIA .. "fx\\" .. id)
+			t:SetSize(28, 28)
+			t:SetPoint("CENTER", 0, 8)
+		end,
+		chosen = function(id) return D.current.burst == id end,
+		pick = function(id) D:Set("burst", id) end,
+	})
 end
 
 --------------------------------------------------------------------------------

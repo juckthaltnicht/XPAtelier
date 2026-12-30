@@ -5,7 +5,7 @@ local M = ns.MEDIA
 local WHITE = M .. "white"
 local STEPS, PADDING = 10, 1 / 14 -- as in dev/art.js
 local RADII = { 0.1, 0.35, 0.55, 0.75, 0.88 } -- corner radius of the glow pictures, as in dev/art.js
-local floor, max, min, sin, sqrt, abs, random, pi = math.floor, math.max, math.min, math.sin, math.sqrt, math.abs, math.random, math.pi
+local floor, max, min, sin, cos, sqrt, abs, random, pi = math.floor, math.max, math.min, math.sin, math.cos, math.sqrt, math.abs, math.random, math.pi
 
 local function step(ratio) return max(1, min(STEPS, floor(ratio * STEPS + 0.5))) end
 
@@ -105,7 +105,7 @@ function ns.CreateFigure(parent)
 	f:SetSize(1, 1)
 	local art = f:CreateTexture(nil, "ARTWORK")
 	art:SetPoint("CENTER")
-	local model, id, gif, frame, mirrored
+	local model, id, gif, frame, mirrored, drawing, turned
 	local function show()
 		if not model or not id then return end
 		local kind, what = id:sub(1, 1), id:sub(3)
@@ -144,7 +144,7 @@ function ns.CreateFigure(parent)
 			return
 		end
 		if file then
-			id = nil
+			id, drawing, mirrored = nil, file, flip or false
 			art:SetTexture(M .. "fig\\" .. file .. (flip and "-r" or ""))
 			art:SetSize(size, size)
 			self:Move("none", 0)
@@ -161,11 +161,12 @@ function ns.CreateFigure(parent)
 			id, self.lastFlip = newId, flip
 			show()
 		end
+		self:Move("none", 0)
 	end
 	function f:Reload() if id and id:sub(1, 2) == "u:" then show() end end
 	function f:Move(kind, t)
 		if not self.on then return end
-		local s, y, turn, k = self.size, 0, 0, 1
+		local s, x, y, turn, k = self.size, 0, 0, 0, 1
 		if kind == "bob" then y = sin(t * 2.2) * s * 0.07
 		elseif kind == "breathe" then k = 1 + sin(t * 2) * 0.045
 		elseif kind == "wiggle" then turn = sin(t * 3) * 0.16
@@ -173,20 +174,41 @@ function ns.CreateFigure(parent)
 		elseif kind == "jump" then
 			local p = t * 1.1 % 1
 			if p < 0.5 then y = sin(p * 2 * pi) * s * 0.28 end
+		elseif kind == "swing" then -- hangs from above like a bell
+			turn = sin(t * 2.4) * 0.34
+			x, y = sin(turn) * s * 0.4, (1 - cos(turn)) * s * 0.4
+		elseif kind == "flip" then turn = t * 2.4
+		elseif kind == "dance" then
+			turn, x, y = sin(t * 5) * 0.2, sin(t * 5) * s * 0.07, abs(cos(t * 5)) * s * 0.12
+		elseif kind == "circle" then x, y = cos(t * 2) * s * 0.12, sin(t * 2) * s * 0.12
+		elseif kind == "heartbeat" then -- two beats and a rest
+			local p = t * 0.9 % 1
+			k = 1 + (p < 0.16 and sin(p / 0.16 * pi) * 0.16 or p > 0.22 and p < 0.4 and sin((p - 0.22) / 0.18 * pi) * 0.1 or 0)
+		elseif kind == "shake" then -- a short shiver now and then
+			local p = t * 0.6 % 1
+			if p < 0.35 then local a = sin(p / 0.35 * pi) x, turn = sin(t * 38) * s * 0.035 * a, sin(t * 31) * 0.09 * a end
 		end
+		local tall = kind == "heartbeat" and k or 2 - k -- the beating heart grows, a breath only moves
 		if model and id then
-			model:SetPoint("CENTER", 0, y)
-			if turn ~= 0 then model:SetFacing((self.flip and 0.5 or -0.5) + turn * (kind == "spin" and 1 or 2)) end
+			model:SetPoint("CENTER", x, y)
+			if turn ~= 0 or turned then model:SetFacing((self.flip and 0.5 or -0.5) + turn * ((kind == "spin" or kind == "flip") and 1 or 2)) end
+			turned = turn ~= 0
 		elseif gif then
 			-- Pictures of a sheet cannot be rotated: they sway sideways and turn like a coin.
-			local c = kind == "spin" and math.cos(turn) or 1
+			local c = (kind == "spin" or kind == "flip") and cos(turn) or 1
 			local mirror = (c < 0) ~= (self.flip or false)
 			if mirror ~= mirrored then mirrored, frame = mirror, nil drawGif() end
-			art:SetPoint("CENTER", kind == "wiggle" and turn * s * 0.6 or 0, y)
-			art:SetSize(max(1, self.gw * k * abs(c)), self.gh * (2 - k))
+			art:SetPoint("CENTER", kind == "wiggle" and turn * s * 0.6 or x, y)
+			art:SetSize(max(1, self.gw * k * abs(c)), self.gh * tall)
 		else
-			art:SetPoint("CENTER", 0, y)
-			art:SetSize(s * k, s * (2 - k))
+			local c = 1
+			if kind == "flip" then
+				c, turn = cos(turn), 0
+				local mirror = (c < 0) ~= (self.flip or false)
+				if mirror ~= mirrored then mirrored = mirror art:SetTexture(M .. "fig\\" .. drawing .. (mirror and "-r" or "")) end
+			end
+			art:SetPoint("CENTER", x, y)
+			art:SetSize(max(1, s * k * abs(c)), s * tall)
 			art:SetRotation(turn)
 		end
 	end
@@ -198,19 +220,22 @@ end
 -- Particles
 --------------------------------------------------------------------------------
 
--- Direction x and y per second in bar heights, twinkle, additive
+-- Direction x and y per second in bar heights; big: times the size; sway: swings sideways or up and down
 local KINDS = {
 	bubble = { 0.05, 0.7 }, dot = { 0.25, 0.8, add = true }, spark4 = { 0, 0, twinkle = true, add = true }, star = { 0.3, 0.1, twinkle = true },
 	heart = { 0.05, 0.6 }, snow = { 0.15, -0.6 }, leaf = { 0.35, -0.45, turn = true },
+	petal = { 0.45, -0.4, turn = true }, flame = { 0.12, 0.8, add = true }, rain = { 0.12, -1.5 }, note = { 0.3, 0.45, sway = "x", big = 1.4 }, confetti = { 0.15, -0.6, turn = true, colors = true },
+	bat = { 0.8, 0.06, sway = "y", big = 2.2 }, rune = { 0, 0, twinkle = true, add = true, big = 1.6 }, smoke = { 0.2, 0.3, big = 2.4 },
 }
 
 local function spawn(p, w, h, kind, anywhere)
-	p.size = h * (0.22 + random() * 0.26)
+	p.size = h * (0.22 + random() * 0.26) * (kind.big or 1)
 	p.x = random() * w
 	p.life, p.age = 1.4 + random() * 2.2, 0
 	p.vx, p.vy = kind[1] * (0.5 + random()) * h, kind[2] * (0.6 + random() * 0.8) * h
 	p.y = kind[2] > 0 and -p.size or kind[2] < 0 and h + p.size or random() * h
 	p.spin = random() * 6
+	if kind.colors then p.t:SetVertexColor(hsv(random())) end
 	if anywhere then p.y, p.age = random() * h, random() * p.life end
 end
 
@@ -294,6 +319,73 @@ function ns.CreateBar(parent, lite)
 
 	local particles, bursts, gains = {}, {}, {}
 	local d, w, h, z, e = nil, 1, 1, 1, nil
+
+	-- Light running around the edge: the way as a list of points, each with its distance from the start
+	local LIGHTS, TAIL = 2, 8
+	local lights, way = {}, {}
+	local function layWay(border)
+		for i = #way, 1, -1 do way[i] = nil end
+		local out = border / 2
+		local x2, y2, cx = w + out, h / 2 + out, e.cap
+		local cy = e.shape == "point" and h / 2 or cx
+		local function add(x, y)
+			local last = way[#way]
+			local gone = last and last[3] + sqrt((x - last[1]) ^ 2 + (y - last[2]) ^ 2) or 0
+			if not last or gone > last[3] then way[#way + 1] = { x, y, gone } end
+		end
+		-- One corner; sx, sy: which one. Runs from the long side to the short one, or back.
+		local function corner(sx, sy, back)
+			local n = cx > 0 and 5 or 0
+			for i = 0, n do
+				local a = (back and n - i or i) / max(1, n)
+				local dx, dy = a, 1 - a -- straight
+				if e.shape == "round" then dx, dy = sin(a * pi / 2), cos(a * pi / 2) elseif e.shape == "scoop" then dx, dy = 1 - cos(a * pi / 2), 1 - sin(a * pi / 2) end
+				local x, y = x2 - cx * (1 - dx), y2 - cy * (1 - dy)
+				add(sx > 0 and x or w - x, y * sy)
+			end
+		end
+		corner(1, 1) corner(1, -1, true) corner(-1, -1) corner(-1, 1, true)
+		add(way[1][1], way[1][2])
+	end
+	local function paintLights(t)
+		local length = way[#way][3]
+		local head = t * (40 + d.orbit * 4) * z
+		for n = 0, LIGHTS - 1 do
+			for i = 1, TAIL do
+				local at, k = (head + length * n / LIGHTS - (i - 1) * h * 0.13) % length, 2
+				while k < #way and way[k][3] < at do k = k + 1 end
+				local a, b = way[k - 1], way[k]
+				local part = (at - a[3]) / max(0.001, b[3] - a[3])
+				lights[n * TAIL + i]:SetPoint("CENTER", bar, "LEFT", a[1] + (b[1] - a[1]) * part, a[2] + (b[2] - a[2]) * part)
+			end
+		end
+	end
+
+	-- Sparks flying off the end of the experience
+	local trail, nextSpark = {}, 0
+	local function moveTrail(dt)
+		nextSpark = nextSpark - dt
+		local p = min(1, bar.p)
+		for _, s in ipairs(trail) do
+			if not s.age and nextSpark <= 0 and d.trail > 0 and p > 0.004 and not (bar.data and bar.data.atMax) then
+				nextSpark = 0.3 - d.trail / 400
+				s.age, s.life, s.size = 0, 0.5 + random() * 0.6, h * (0.35 + random() * 0.4)
+				s.x, s.y, s.vx, s.vy = p * w, (random() - 0.5) * h * 0.7, (random() - 0.65) * h * 2.4, (0.3 + random()) * h * 1.5
+			end
+			if s.age then
+				s.age = s.age + dt
+				local k = s.age / s.life
+				if k >= 1 then s.age = nil s.t:Hide() else
+					s.vy = s.vy - h * 3 * dt
+					s.x, s.y = s.x + s.vx * dt, s.y + s.vy * dt
+					s.t:SetPoint("CENTER", bar, "LEFT", s.x, s.y)
+					s.t:SetSize(s.size * (1 - k * 0.5), s.size * (1 - k * 0.5))
+					s.t:SetAlpha(1 - k)
+					s.t:Show()
+				end
+			end
+		end
+	end
 
 	-- Colours of the fill; rainbow moves them
 	local function paintFill()
@@ -454,6 +546,34 @@ function ns.CreateBar(parent, lite)
 			t:SetPoint("CENTER", bar, "LEFT", w * i / max(1, d.ticks), 0)
 		end
 
+		-- Light around the edge and sparks at the end
+		if d.orbit > 0 and not lite then layWay(border) end
+		for i = 1, d.orbit > 0 and not lite and LIGHTS * TAIL or #lights do
+			local t = lights[i]
+			if not t then
+				t = top:CreateTexture(nil, "OVERLAY", nil, 2)
+				t:SetTexture(M .. "fx\\dot")
+				t:SetBlendMode("ADD")
+				lights[i] = t
+			end
+			t:SetShown(d.orbit > 0)
+			local k = 1 - ((i - 1) % TAIL) / TAIL
+			local lr, lg, lb = ns.RGBA(d.glowColor)
+			t:SetVertexColor(lr + (1 - lr) * k * 0.6, lg + (1 - lg) * k * 0.6, lb + (1 - lb) * k * 0.6, k)
+			t:SetSize(h * (0.2 + 0.4 * k), h * (0.2 + 0.4 * k))
+		end
+		for i = 1, d.trail > 0 and not lite and 14 or #trail do
+			local s = trail[i]
+			if not s then
+				s = { t = top:CreateTexture(nil, "OVERLAY", nil, 3) }
+				s.t:SetTexture(M .. "fx\\spark4")
+				s.t:SetBlendMode("ADD")
+				s.t:Hide()
+				trail[i] = s
+			end
+			s.t:SetVertexColor(ns.RGBA(d.fill2))
+		end
+
 		-- Shadow and glow
 		shadow:Set(d.shadow * z, border, h, e.cap + border, d.shadowY * z, 0, 0, 0, d.shadowAlpha / 100)
 		local gr, gg, gb, ga = ns.RGBA(d.glowColor)
@@ -501,6 +621,7 @@ function ns.CreateBar(parent, lite)
 			p.on = kind and i <= d.particles
 			p.t:SetShown(p.on or false)
 			if p.on then
+				p.t:SetAlpha(1)
 				p.t:SetTexture(M .. "fx\\" .. d.particle)
 				p.t:SetBlendMode(kind.add and "ADD" or "BLEND")
 				p.t:SetVertexColor(ns.RGBA(d.particleColor))
@@ -566,8 +687,13 @@ function ns.CreateBar(parent, lite)
 			end
 			b.age, b.life = 0, 0.9 + random() * 0.8
 			b.ring = i <= 2
-			b.t:SetTexture(M .. "fx\\" .. (b.ring and "ring" or "spark4"))
+			local add = b.ring or d.burst == "spark4" or d.burst == "flame" or d.burst == "snow"
+			b.t:SetTexture(M .. "fx\\" .. (b.ring and "ring" or d.burst))
+			b.t:SetBlendMode(add and "ADD" or "BLEND")
+			b.fall = d.burst == "confetti" or d.burst == "petal" or d.burst == "snow"
+			b.t:SetRotation(0)
 			local r, g, bb = ns.RGBA(i % 2 == 0 and d.fill2 or d.quest)
+			if d.burst == "confetti" and not b.ring then r, g, bb = hsv(random()) end
 			b.t:SetVertexColor(r, g, bb, 1)
 			b.x, b.angle, b.speed, b.size = random() * w, random() * 2 * pi, 40 + random() * 90, 12 + random() * 20
 			b.t:Show()
@@ -580,7 +706,9 @@ function ns.CreateBar(parent, lite)
 
 	-- Runs only while something moves.
 	local function busy()
-		if d.flow > 0 and d.fill ~= "flat" or d.shine > 0 or d.rainbow > 0 or d.pulse > 0 and d.glow > 0 then return true end
+		if d.flow > 0 and d.fill ~= "flat" or d.shine > 0 or d.rainbow > 0 or (d.pulse > 0 or d.flicker > 0) and d.glow > 0 then return true end
+		if d.orbit > 0 or d.trail > 0 or d.questPulse > 0 and quest:IsShown() then return true end
+		for _, s in ipairs(trail) do if s.age then return true end end
 		if own and own.n > 1 then return true end
 		if KINDS[d.particle] or bar.flash or bar.wrap or abs(bar.p - (bar.target or 0)) > 0.0002 then return true end
 		for key, f in pairs(figures) do if f.on and d[key .. "Move"] ~= "none" then return true end end
@@ -606,7 +734,18 @@ function ns.CreateBar(parent, lite)
 
 		if d.rainbow > 0 then paintFill() end
 		if own then paintOwn() end
-		if d.pulse > 0 and d.glow > 0 then glow:Alpha(1 - (0.5 - 0.5 * sin(t * (1 + d.pulse / 25))) * 0.75) end
+		if (d.pulse > 0 or d.flicker > 0) and d.glow > 0 then
+			local a = d.pulse > 0 and 1 - (0.5 - 0.5 * sin(t * (1 + d.pulse / 25))) * 0.75 or 1
+			-- Waves of different length together look as restless as a fire.
+			if d.flicker > 0 then a = a * (1 - d.flicker / 100 * 0.75 * (0.5 + 0.25 * sin(t * 11) + 0.15 * sin(t * 17.3 + 1) + 0.1 * sin(t * 29.7))) end
+			glow:Alpha(a)
+		end
+		if d.questPulse > 0 then
+			local r, g, b, a = ns.RGBA(d.quest)
+			quest:SetVertexColor(r, g, b, a * (0.78 + 0.22 * sin(t * (1.5 + d.questPulse / 20))))
+		end
+		if d.orbit > 0 then paintLights(t) end
+		if #trail > 0 then moveTrail(dt) end
 		if d.shine > 0 then
 			local round = 1.2 + (100 - d.shine) / 12
 			local x = t % round / 1.1
@@ -632,7 +771,8 @@ function ns.CreateBar(parent, lite)
 					p.t:SetAlpha(max(0, min(1, fade)))
 					p.t:SetSize(p.size, p.size)
 					if kind.turn then p.t:SetRotation(p.spin + t * 1.5) end
-					p.t:SetPoint("CENTER", bar, "BOTTOMLEFT", p.x, p.y)
+					local sway = kind.sway and sin(t * 3 + p.spin) * h * 0.15 or 0
+					p.t:SetPoint("CENTER", bar, "BOTTOMLEFT", p.x + (kind.sway == "x" and sway or 0), p.y + (kind.sway == "y" and sway or 0))
 				end
 			end
 		end
@@ -659,7 +799,8 @@ function ns.CreateBar(parent, lite)
 						b.t:SetPoint("CENTER", bar, "CENTER")
 					else
 						b.t:SetSize(b.size, b.size)
-						b.t:SetPoint("CENTER", bar, "LEFT", b.x + math.cos(b.angle) * b.speed * k, sin(b.angle) * b.speed * k)
+						b.t:SetPoint("CENTER", bar, "LEFT", b.x + cos(b.angle) * b.speed * k, b.fall and b.speed * (1.6 * k - 2.6 * k * k) or sin(b.angle) * b.speed * k)
+						if b.fall then b.t:SetRotation(b.angle + k * 5) end
 					end
 				end
 			end

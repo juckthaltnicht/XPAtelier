@@ -17,14 +17,14 @@ You choose what goes where, and you can switch every piece of information on or 
 
 ## What you can change
 
-![All 16 themes](docs/looks.png)
+![All 32 themes](docs/looks.png)
 
-- **16 themes** to start from, each with a live preview and undo
-- **5 shapes and 15 materials**, from glass and metal to dragon scales
+- **32 themes** to start from, each with a live preview and undo
+- **5 shapes and 25 materials**, from glass and metal to lava and dragon scales
 - **Colors**, border, shadow and glow, or simply your class color
-- **Figures** at the ends or running along with your progress: 22 drawn ones, 3D creatures from the game, your target or your own character
+- **Figures** at the ends or running along with your progress: 50 drawn ones, 3D creatures from the game, your target or your own character
 - **Your own pictures and GIFs** as a figure or as the filling of the bar. Your own 3D models (GLB) become a rotating picture.
-- **Animations**: flowing materials, particles, rainbow, and fireworks at a new level
+- **Animations**: flowing materials, 15 kinds of particles, a light running around the edge, flickering glow, rainbow, and fireworks at a new level
 - **The standard experience bar of WoW** is hidden, and one switch brings it back
 - **Guide lines** that help you to line up the bar with the screen and the rest of your interface
 - **Share codes** to give your design to friends

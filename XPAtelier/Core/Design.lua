@@ -7,9 +7,13 @@ ns.LOGO = ns.MEDIA .. "logo.tga"
 ns.VERSION = C_AddOns.GetAddOnMetadata(ADDON, "Version") or "?"
 
 ns.SHAPES = { "square", "round", "cut", "scoop", "point" }
-ns.FILLS = { "flat", "smooth", "gloss", "glass", "satin", "metal", "liquid", "clouds", "stars", "plasma", "crystal", "scales", "stripes", "carbon", "pixel" }
-ns.PARTICLES = { "none", "bubble", "dot", "spark4", "star", "heart", "snow", "leaf" }
-ns.FIGURES = { "dragon", "owl", "cat", "fox", "slime", "ghost", "mushroom", "frog", "penguin", "bee", "sword", "shield", "crown", "gem", "flame", "potion", "star", "heart", "skull", "moon", "wing", "bolt" }
+ns.FILLS = { "flat", "smooth", "gloss", "glass", "satin", "metal", "liquid", "clouds", "stars", "plasma", "crystal", "scales", "stripes", "carbon", "pixel", "lava", "waves", "honey", "wood", "marble", "bricks", "circuit", "zigzag", "dots", "nebula" }
+ns.PARTICLES = { "none", "bubble", "dot", "spark4", "star", "heart", "snow", "leaf", "petal", "flame", "rain", "note", "confetti", "bat", "rune", "smoke" }
+ns.BURSTS = { "spark4", "star", "heart", "confetti", "petal", "flame", "snow", "note" } -- what flies at a new level
+ns.FIGURES = {
+	"dragon", "owl", "cat", "fox", "wolf", "bear", "panda", "bunny", "unicorn", "frog", "penguin", "turtle", "octopus", "fish", "bee", "butterfly", "bat", "slime", "ghost", "alien", "robot", "mushroom", "cactus", "pumpkin",
+	"sword", "axe", "hammer", "shield", "wand", "book", "orb", "potion", "crown", "gem", "coin", "chest", "gift", "anchor", "rocket", "planet", "sun", "moon", "star", "snowflake", "blossom", "flame", "bolt", "heart", "skull", "wing",
+}
 -- 3D figures: models that are already part of the game client, by display number.
 ns.MODELS = { 4088, 1773, 1267, 7975, 9584, 9806, 7552, 9567, 10193, 5126, 13589, 2450, 4735, 1816, 7271, 4256, 9929, 1131, 12162, 12292, 12389, 7288, 6915, 6980 }
 ns.SLOTS = { "tl", "tc", "tr", "il", "ic", "ir", "bl", "bc", "br" }
@@ -20,7 +24,7 @@ ns.INFOS = {
 	{ "quest", "quest", "questRested" }, { "rested", "rested", "questRested" }, { "eta", "eta", "etaRate" }, { "rate", "rate", "etaRate" },
 	{ "session", "session" }, { "levelTime", "levelTime" }, { "total", "total" }, { "gained", "gained" }, { "gains", "gains" },
 }
-ns.MOVES = { "none", "bob", "breathe", "wiggle", "spin", "jump" }
+ns.MOVES = { "none", "bob", "breathe", "wiggle", "swing", "spin", "flip", "jump", "dance", "circle", "heartbeat", "shake" }
 ns.FONTS = { "default", "friz", "arial", "morpheus", "skurri" }
 
 local L = "layout" -- options that themes leave alone
@@ -41,6 +45,7 @@ local schema = {
 	{ "figLFlip", "bool", false }, { "figRFlip", "bool", true }, { "figRunFlip", "bool", false },
 	{ "figLMove", ns.MOVES, "breathe" }, { "figRMove", ns.MOVES, "breathe" }, { "figRunMove", ns.MOVES, "bob" },
 	{ "flow", "num", 30, 0, 100 }, { "shine", "num", 0, 0, 100 }, { "pulse", "num", 0, 0, 100 }, { "rainbow", "num", 0, 0, 100 },
+	{ "orbit", "num", 0, 0, 100 }, { "trail", "num", 0, 0, 100 }, { "flicker", "num", 0, 0, 100 }, { "questPulse", "num", 0, 0, 100 }, { "burst", ns.BURSTS, "spark4" },
 	{ "particle", ns.PARTICLES, "none" }, { "particles", "num", 12, 1, 30 }, { "particleSpeed", "num", 40, 5, 100 }, { "particleColor", "color", "ffffffb3" },
 	{ "gainText", "bool", true, nil, nil, L }, { "gainFlash", "bool", true, nil, nil, L }, { "levelBurst", "bool", true, nil, nil, L },
 	{ "tl", ns.TEXTS, "levelTime", nil, nil, L }, { "tc", ns.TEXTS, "none", nil, nil, L }, { "tr", ns.TEXTS, "session", nil, nil, L },

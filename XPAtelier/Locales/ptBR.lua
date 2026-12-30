@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Um tema muda a aparência. Seu tamanho e seus textos ficam como estão.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Clássico", THEME_minimal = "Mínimo", THEME_dragon = "Fogo de dragão", THEME_frost = "Gelo", THEME_slime = "Gosma", THEME_royal = "Real", THEME_neon = "Neon", THEME_storm = "Tempestade", THEME_night = "Noite estrelada", THEME_candy = "Doce", THEME_forest = "Floresta", THEME_shadow = "Sombra", THEME_engine = "Oficina", THEME_arcade = "Arcade", THEME_rainbow = "Arco-íris",
+	THEME_lava = "Vulcão", THEME_ocean = "Oceano", THEME_sakura = "Cerejeira", THEME_halloween = "Halloween", THEME_honey = "Mel", THEME_galaxy = "Galáxia", THEME_cyber = "Circuito", THEME_treasure = "Tesouro pirata", THEME_wolf = "Alcateia", THEME_castle = "Castelo", THEME_arcane = "Arcano", THEME_unicorn = "Unicórnio", THEME_party = "Festa", THEME_alien = "Invasão", THEME_desert = "Deserto", THEME_winter = "Inverno",
 
 	SHAPE = "Forma", SHAPE_square = "Quadrada", SHAPE_round = "Arredondada", SHAPE_cut = "Cortada", SHAPE_scoop = "Côncava", SHAPE_point = "Pontuda",
 	SIZE = "Tamanho", ROUNDING = "Intensidade da forma", WIDTH = "Largura", HEIGHT = "Altura", TICKS = "Dividir em seções",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Paletas", OWN_COLORS = "Suas cores", FILL1 = "Experiência, início", FILL2 = "Experiência, fim", QUEST = "Missões concluídas", RESTED = "Descanso", BG = "Fundo", TEXTCOLOR = "Texto", OPACITY = "Opacidade", CLASSCOLOR = "Usar a cor da minha classe",
 
 	MATERIAL = "Material", FILL_flat = "Liso", FILL_smooth = "Suave", FILL_gloss = "Brilhante", FILL_glass = "Vidro", FILL_satin = "Cetim", FILL_metal = "Metal", FILL_liquid = "Líquido", FILL_clouds = "Névoa", FILL_stars = "Estrelas", FILL_plasma = "Raios", FILL_crystal = "Cristal", FILL_scales = "Escamas de dragão", FILL_stripes = "Listras", FILL_carbon = "Carbono", FILL_pixel = "Pixels",
+	FILL_lava = "Lava", FILL_waves = "Ondas", FILL_honey = "Favo de mel", FILL_wood = "Madeira", FILL_marble = "Mármore", FILL_bricks = "Tijolos", FILL_circuit = "Circuito", FILL_zigzag = "Zigue-zague", FILL_dots = "Pontos", FILL_nebula = "Galáxia",
 	SHEEN = "Brilho no topo", SPARK = "Luz na ponta",
 
 	BORDER = "Borda", THICKNESS = "Espessura", COLOR = "Cor", SHADOW = "Sombra", STRENGTH = "Intensidade", MOVE_Y = "Para cima ou para baixo", GLOW = "Brilho",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Usar suas imagens", OWN_EMPTY = "Ainda não há imagens. GIFs do add-on GifStrike também aparecem aqui.", NONE_OWN = "Nenhuma", OWN_SHARE = "Os códigos de compartilhamento não contêm suas imagens. Seus amigos veem um material simples.",
 	FIT = "Ajustar à barra", FIT_tile = "Lado a lado", FIT_cover = "Recortar", FIT_stretch = "Esticar", FIT_POS = "Parte da imagem",
 	MOVE_none = "Nenhum", MOVE_bob = "Flutuar", MOVE_breathe = "Respirar", MOVE_wiggle = "Balançar", MOVE_spin = "Girar", MOVE_jump = "Pular",
+	MOVE_swing = "Pendular", MOVE_flip = "Virar", MOVE_dance = "Dançar", MOVE_circle = "Circular", MOVE_heartbeat = "Batimento", MOVE_shake = "Tremer",
 
 	MOTION = "A barra", FLOW = "Material em movimento", SHINE = "Luz passando", PULSE = "Brilho pulsante", RAINBOW = "Arco-íris", PARTICLES = "Partículas",
+	ORBIT = "Luz pela borda", TRAIL = "Faíscas no fim", FLICKER = "Brilho tremulante", QUESTPULSE = "Missões pulsantes",
 	PARTICLE_none = "Nenhuma", PARTICLE_bubble = "Bolhas", PARTICLE_dot = "Brasas", PARTICLE_spark4 = "Faíscas", PARTICLE_star = "Estrelas", PARTICLE_heart = "Corações", PARTICLE_snow = "Neve", PARTICLE_leaf = "Folhas",
+	PARTICLE_petal = "Pétalas", PARTICLE_flame = "Chamas", PARTICLE_rain = "Chuva", PARTICLE_note = "Notas", PARTICLE_confetti = "Confete", PARTICLE_bat = "Morcegos", PARTICLE_rune = "Runas", PARTICLE_smoke = "Fumaça",
 	AMOUNT = "Quantidade", SPEED = "Velocidade", EVENTS = "Quando você ganha experiência", GAINTEXT = "Mostrar a quantidade acima da barra", GAINFLASH = "Iluminar", LEVELBURST = "Fogos de artifício ao subir de nível",
 
 	WHAT = "Mostrar ou ocultar", NO_PLACE = "Os nove lugares estão ocupados. Primeiro mude um deles para \"Nada\".",

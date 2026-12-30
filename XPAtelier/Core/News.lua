@@ -3,6 +3,69 @@ local _, ns = ...
 
 ns.News = {
 	{
+		version = "1.4.0",
+		enUS = {
+			"16 new themes, 32 in all: Volcano, Ocean, Cherry blossom, Halloween, Honey, Galaxy, Circuit, Pirate treasure and more.",
+			"28 new drawn figures, for example wolf, unicorn, robot, chest and rocket, and six new movements for them.",
+			"10 new materials and 8 new kinds of particles.",
+			"New effects: a light around the edge, sparks at the end of the experience, flickering glow and pulsing quests. You can also choose what flies at a new level.",
+		},
+		deDE = {
+			"16 neue Designs, insgesamt 32: Vulkan, Ozean, Kirschblüte, Halloween, Honig, Galaxie, Schaltkreis, Piratenschatz und mehr.",
+			"28 neue gezeichnete Figuren, zum Beispiel Wolf, Einhorn, Roboter, Truhe und Rakete, und sechs neue Bewegungen dafür.",
+			"10 neue Materialien und 8 neue Arten von Partikeln.",
+			"Neue Effekte: ein Licht am Rand entlang, Funken am Ende der Erfahrung, flackerndes Leuchten und pulsierende Quests. Du kannst auch aussuchen, was beim Levelaufstieg fliegt.",
+		},
+		frFR = {
+			"16 nouveaux thèmes, 32 au total : Volcan, Océan, Cerisier, Halloween, Miel, Galaxie, Circuit, Trésor pirate et plus.",
+			"28 nouvelles figurines dessinées, par exemple loup, licorne, robot, coffre et fusée, et six nouveaux mouvements.",
+			"10 nouvelles matières et 8 nouvelles sortes de particules.",
+			"Nouveaux effets : lumière sur le bord, étincelles au bout de l'expérience, lueur vacillante et quêtes pulsées. Vous choisissez aussi ce qui vole au changement de niveau.",
+		},
+		esES = {
+			"16 temas nuevos, 32 en total: Volcán, Océano, Cerezo en flor, Halloween, Miel, Galaxia, Circuito, Tesoro pirata y más.",
+			"28 figuras dibujadas nuevas, por ejemplo lobo, unicornio, robot, cofre y cohete, y seis movimientos nuevos.",
+			"10 materiales nuevos y 8 tipos nuevos de partículas.",
+			"Efectos nuevos: luz por el borde, chispas al final de la experiencia, brillo vacilante y misiones pulsantes. También puedes elegir qué vuela al subir de nivel.",
+		},
+		itIT = {
+			"16 nuovi temi, 32 in tutto: Vulcano, Oceano, Ciliegio, Halloween, Miele, Galassia, Circuito, Tesoro pirata e altri.",
+			"28 nuove figure disegnate, per esempio lupo, unicorno, robot, forziere e razzo, e sei nuovi movimenti.",
+			"10 nuovi materiali e 8 nuovi tipi di particelle.",
+			"Nuovi effetti: luce lungo il bordo, scintille alla fine dell'esperienza, bagliore tremolante e missioni pulsanti. Puoi anche scegliere che cosa vola al nuovo livello.",
+		},
+		ptBR = {
+			"16 novos temas, 32 no total: Vulcão, Oceano, Cerejeira, Halloween, Mel, Galáxia, Circuito, Tesouro pirata e mais.",
+			"28 novas figuras desenhadas, por exemplo lobo, unicórnio, robô, baú e foguete, e seis novos movimentos.",
+			"10 novos materiais e 8 novos tipos de partículas.",
+			"Novos efeitos: luz pela borda, faíscas no fim da experiência, brilho tremulante e missões pulsantes. Você também pode escolher o que voa ao subir de nível.",
+		},
+		ruRU = {
+			"16 новых тем, всего 32: Вулкан, Океан, Сакура, Хеллоуин, Мед, Галактика, Микросхема, Клад пиратов и другие.",
+			"28 новых рисованных фигурок, например волк, единорог, робот, сундук и ракета, и шесть новых движений для них.",
+			"10 новых материалов и 8 новых видов частиц.",
+			"Новые эффекты: свет по краю, искры на конце опыта, мерцающее свечение и пульсация заданий. Также можно выбрать, что разлетается при новом уровне.",
+		},
+		koKR = {
+			"새 테마 16개, 모두 32개: 화산, 바다, 벚꽃, 할로윈, 꿀, 은하, 회로, 해적의 보물 등.",
+			"늑대, 유니콘, 로봇, 상자, 로켓 등 새로 그린 장식 28개와 새 움직임 6개.",
+			"새 재질 10개와 새 입자 8개.",
+			"새 효과: 테두리를 도는 빛, 경험치 끝에서 튀는 불꽃, 일렁이는 빛, 깜박이는 퀘스트. 레벨 업 때 날아오를 것도 고를 수 있습니다.",
+		},
+		zhCN = {
+			"新增16个主题，共32个：火山、海洋、樱花、万圣节、蜂蜜、银河、电路、海盗宝藏等。",
+			"新增28个手绘小图，例如狼、独角兽、机器人、宝箱和火箭，以及六种新动作。",
+			"新增10种材质和8种粒子。",
+			"新效果：环绕边缘的光、经验末端的火花、摇曳的光晕和脉动的任务。还可以选择升级时飞出什么。",
+		},
+		zhTW = {
+			"新增16個主題，共32個：火山、海洋、櫻花、萬聖節、蜂蜜、銀河、電路、海盜寶藏等。",
+			"新增28個手繪小圖，例如狼、獨角獸、機器人、寶箱和火箭，以及六種新動作。",
+			"新增10種材質和8種粒子。",
+			"新效果：環繞邊緣的光、經驗末端的火花、搖曳的光暈和脈動的任務。還可以選擇升級時飛出什麼。",
+		},
+	},
+	{
 		version = "1.3.0",
 		enUS = {
 			"New languages: French, Spanish, Italian, Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese, also on the converter page.",

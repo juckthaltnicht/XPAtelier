@@ -38,7 +38,7 @@ function writeGif(file, frames, delay) {
 }
 
 async function animation() {
-  const w = up(), F = 54, dt = 1 / 15, bars = [4, 8, 11, 5, 15]; begin(w); w.run2('ns.bar:Hide() DEMO = {}');
+  const w = up(), F = 54, dt = 1 / 15, bars = [4, 29, 20, 23, 18]; begin(w); w.run2('ns.bar:Hide() DEMO = {}');
   bars.forEach((t, i) => w.run2(`local b = ns.CreateBar(UIParent) b:SetPoint("TOP", 0, ${-46 - i * 100}) DEMO[${i + 1}] = b b.look = ns.Design:Clean(ns.Design:Themed(ns.THEMES[${t}], ns.Design:Clean({ width = 660 }))) b:Apply(b.look) b.d = {} for k, v in pairs(ns.DEMO) do b.d[k] = v end b.d.xp = ${[52000, 83500, 30000, 61000, 44000][i]} b.d.left = b.d.max - b.d.xp b:SetData(b.d, true)`));
   w.wait(3); const shots = [];
   for (let f = 0; f < F; f++) {
@@ -58,13 +58,13 @@ function stills(media) {
   const w = up(), lua = w.run2, shots = [];
   if (media) { const text = fs.readFileSync(path.join(media, 'Builtin.lua'), 'utf8'); w.lua('local _, ns = "", {} ' + bytes(text.replace(/^local _, ns = \.\.\.$/m, '')) + '\nXPAtelierLibrary = { gifs = ns.BuiltinGifs }'); process.env.ADDONS = tmp; fs.cpSync(path.join(media, 'gifs'), path.join(tmp, 'XPAtelier_Library'), { recursive: true }); }
   begin(w); lua('ns.Place(0, 0) ns.Design:Set("width", 640)');
-  const all = []; for (let i = 1; i <= 16; i++) { lua(`ns.Design:UseTheme(ns.THEMES[${i}])`); w.wait(1.6 + i * 0.13); for (const o of w.scene(lua('return ns.bar')[0])) all.push(move(o, (i % 2 ? 430 : 1270) - 683, 62 + Math.floor((i - 1) / 2) * 106 - 384)); }
-  shots.push({ file: path.join(out, 'looks.png'), ops: all, x: 0, y: 0, w: 1700, h: 860, back: ['#1a1628', '#141020'], page: [1920, 1080], html: page('One experience bar, your own look', '16 ready-made themes, and every part of them can be changed', 110, 188) });
+  const all = []; for (let i = 1; i <= 32; i++) { lua(`ns.Design:UseTheme(ns.THEMES[${i}])`); w.wait(1.6 + i * 0.13); for (const o of w.scene(lua('return ns.bar')[0])) all.push(move(o, 430 + ((i - 1) % 3) * 840 - 683, 62 + Math.floor((i - 1) / 3) * 112 - 384)); }
+  shots.push({ file: path.join(out, 'looks.png'), ops: all, x: 0, y: 0, w: 2540, h: 1236, scale: 0.67, back: ['#1a1628', '#141020'], page: [1920, 1080], html: page('One experience bar, your own look', '32 ready-made themes, and every part of them can be changed', 110, 188) });
   lua('ns.Design:Set("width", 720) ns.Place(0, -900)');
   const studio = (n, id, theme, h1, h2, more = '', scroll = 0) => { lua(`ns.Design:UseTheme(ns.THEMES[${theme}]) ${more} ns.UI.Open("${id}")`); w.wait(2.2); while (Math.abs((w.now % 1.25) - 0.55) > 0.03) w.tick(0.02); /* the drawings of GifStrike are fully visible then */ if (scroll) w.each(w.G.get('XPAtelierWindow'), (f) => { if (f.kind === 'ScrollFrame' && w.visible(f)) f.scroll = scroll; }); shots.push({ file: path.join(out, n + '.png'), ops: w.scene(w.G.get('XPAtelierWindow')), x: 213, y: 14, w: 940, h: 680, scale: 1.22, back: ['#0e0d15'], page: [1920, 1080], html: page(h1, h2, 387, 190) }); };
   studio('studio', 'themes', 4, 'Pick a look by its picture', 'The preview on top shows every change at once');
-  studio('materials', 'material', 9, 'From glass to dragon scales', '15 materials, 5 shapes, border, shadow and glow');
-  studio('animations', 'motion', 11, 'Bring it to life', 'Flowing materials, light, particles and fireworks at a new level');
+  studio('materials', 'material', 17, 'From glass to dragon scales', '25 materials, 5 shapes, border, shadow and glow');
+  studio('animations', 'motion', 27, 'Bring it to life', 'Running lights, sparks, 15 kinds of particles and fireworks at a new level');
   studio('texts', 'text', 5, 'Your numbers, where you want them', 'Switch every piece of information on or off');
   if (media) studio('own', 'own', 10, 'Your own pictures and GIFs', 'As a figure, running along, or as the filling of the bar', 'local g = ns.Own.list ns.Design:Apply({ figL = g[5].key, figR = g[9].key })', 182);
   return paint(shots);

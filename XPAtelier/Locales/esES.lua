@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Un tema cambia el aspecto. Tu tamaño y tus textos se quedan como están.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Clásico", THEME_minimal = "Mínimo", THEME_dragon = "Fuego de dragón", THEME_frost = "Escarcha", THEME_slime = "Moco", THEME_royal = "Real", THEME_neon = "Neón", THEME_storm = "Tormenta", THEME_night = "Noche estrellada", THEME_candy = "Caramelo", THEME_forest = "Bosque", THEME_shadow = "Sombra", THEME_engine = "Taller", THEME_arcade = "Arcade", THEME_rainbow = "Arcoíris",
+	THEME_lava = "Volcán", THEME_ocean = "Océano", THEME_sakura = "Cerezo en flor", THEME_halloween = "Halloween", THEME_honey = "Miel", THEME_galaxy = "Galaxia", THEME_cyber = "Circuito", THEME_treasure = "Tesoro pirata", THEME_wolf = "Manada", THEME_castle = "Castillo", THEME_arcane = "Arcano", THEME_unicorn = "Unicornio", THEME_party = "Fiesta", THEME_alien = "Invasión", THEME_desert = "Desierto", THEME_winter = "Invierno",
 
 	SHAPE = "Forma", SHAPE_square = "Cuadrada", SHAPE_round = "Redondeada", SHAPE_cut = "Cortada", SHAPE_scoop = "Cóncava", SHAPE_point = "En punta",
 	SIZE = "Tamaño", ROUNDING = "Intensidad de la forma", WIDTH = "Anchura", HEIGHT = "Altura", TICKS = "Dividir en secciones",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Paletas", OWN_COLORS = "Tus colores", FILL1 = "Experiencia, inicio", FILL2 = "Experiencia, final", QUEST = "Misiones completadas", RESTED = "Descanso", BG = "Fondo", TEXTCOLOR = "Texto", OPACITY = "Opacidad", CLASSCOLOR = "Usar el color de mi clase",
 
 	MATERIAL = "Material", FILL_flat = "Liso", FILL_smooth = "Suave", FILL_gloss = "Brillante", FILL_glass = "Cristal liso", FILL_satin = "Satén", FILL_metal = "Metal", FILL_liquid = "Líquido", FILL_clouds = "Niebla", FILL_stars = "Estrellas", FILL_plasma = "Rayos", FILL_crystal = "Cristal tallado", FILL_scales = "Escamas de dragón", FILL_stripes = "Rayas", FILL_carbon = "Carbono", FILL_pixel = "Píxeles",
+	FILL_lava = "Lava", FILL_waves = "Olas", FILL_honey = "Panal", FILL_wood = "Madera", FILL_marble = "Mármol", FILL_bricks = "Ladrillos", FILL_circuit = "Circuito", FILL_zigzag = "Zigzag", FILL_dots = "Puntos", FILL_nebula = "Galaxia",
 	SHEEN = "Brillo superior", SPARK = "Luz en la punta",
 
 	BORDER = "Borde", THICKNESS = "Grosor", COLOR = "Color", SHADOW = "Sombra", STRENGTH = "Intensidad", MOVE_Y = "Arriba o abajo", GLOW = "Brillo",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Usar tus imágenes", OWN_EMPTY = "Aún no hay imágenes. Los GIF del add-on GifStrike también aparecen aquí.", NONE_OWN = "Ninguna", OWN_SHARE = "Los códigos para compartir no contienen tus imágenes. Tus amigos verán un material sencillo.",
 	FIT = "Ajustar a la barra", FIT_tile = "Una junto a otra", FIT_cover = "Recortar", FIT_stretch = "Estirar", FIT_POS = "Parte de la imagen",
 	MOVE_none = "Ninguno", MOVE_bob = "Flotar", MOVE_breathe = "Respirar", MOVE_wiggle = "Balancear", MOVE_spin = "Girar", MOVE_jump = "Saltar",
+	MOVE_swing = "Columpiar", MOVE_flip = "Voltear", MOVE_dance = "Bailar", MOVE_circle = "Dar vueltas", MOVE_heartbeat = "Latido", MOVE_shake = "Temblar",
 
 	MOTION = "La barra", FLOW = "Material en movimiento", SHINE = "Luz que pasa", PULSE = "Brillo pulsante", RAINBOW = "Arcoíris", PARTICLES = "Partículas",
+	ORBIT = "Luz por el borde", TRAIL = "Chispas al final", FLICKER = "Brillo vacilante", QUESTPULSE = "Misiones pulsantes",
 	PARTICLE_none = "Ninguna", PARTICLE_bubble = "Burbujas", PARTICLE_dot = "Ascuas", PARTICLE_spark4 = "Destellos", PARTICLE_star = "Estrellas", PARTICLE_heart = "Corazones", PARTICLE_snow = "Nieve", PARTICLE_leaf = "Hojas",
+	PARTICLE_petal = "Pétalos", PARTICLE_flame = "Llamas", PARTICLE_rain = "Lluvia", PARTICLE_note = "Notas", PARTICLE_confetti = "Confeti", PARTICLE_bat = "Murciélagos", PARTICLE_rune = "Runas", PARTICLE_smoke = "Humo",
 	AMOUNT = "Cantidad", SPEED = "Velocidad", EVENTS = "Cuando ganas experiencia", GAINTEXT = "Mostrar la cantidad sobre la barra", GAINFLASH = "Iluminarse", LEVELBURST = "Fuegos artificiales al subir de nivel",
 
 	WHAT = "Mostrar u ocultar", NO_PLACE = "Los nueve lugares están ocupados. Pon primero uno de ellos en «Nada».",

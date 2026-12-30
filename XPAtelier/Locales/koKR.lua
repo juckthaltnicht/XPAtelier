@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "테마는 겉모습만 바꿉니다. 크기와 텍스트는 그대로 유지됩니다.",
 
 	THEME_aurora = "오로라", THEME_classic = "클래식", THEME_minimal = "미니멀", THEME_dragon = "용의 불꽃", THEME_frost = "서리", THEME_slime = "슬라임", THEME_royal = "왕실", THEME_neon = "네온", THEME_storm = "폭풍", THEME_night = "별밤", THEME_candy = "사탕", THEME_forest = "숲", THEME_shadow = "그림자", THEME_engine = "공방", THEME_arcade = "오락실", THEME_rainbow = "무지개",
+	THEME_lava = "화산", THEME_ocean = "바다", THEME_sakura = "벚꽃", THEME_halloween = "할로윈", THEME_honey = "꿀", THEME_galaxy = "은하", THEME_cyber = "회로", THEME_treasure = "해적의 보물", THEME_wolf = "늑대 무리", THEME_castle = "성", THEME_arcane = "비전", THEME_unicorn = "유니콘", THEME_party = "파티", THEME_alien = "침공", THEME_desert = "사막", THEME_winter = "겨울 축제",
 
 	SHAPE = "모양", SHAPE_square = "사각", SHAPE_round = "둥근", SHAPE_cut = "깎인", SHAPE_scoop = "오목한", SHAPE_point = "뾰족한",
 	SIZE = "크기", ROUNDING = "모양 강도", WIDTH = "너비", HEIGHT = "높이", TICKS = "구간 나누기",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "색상 모음", OWN_COLORS = "내 색상", FILL1 = "경험치, 시작", FILL2 = "경험치, 끝", QUEST = "완료한 퀘스트", RESTED = "휴식", BG = "배경", TEXTCOLOR = "텍스트", OPACITY = "불투명도", CLASSCOLOR = "내 직업 색상 사용",
 
 	MATERIAL = "재질", FILL_flat = "단색", FILL_smooth = "부드러움", FILL_gloss = "광택", FILL_glass = "유리", FILL_satin = "새틴", FILL_metal = "금속", FILL_liquid = "액체", FILL_clouds = "안개", FILL_stars = "별", FILL_plasma = "번개", FILL_crystal = "수정", FILL_scales = "용 비늘", FILL_stripes = "줄무늬", FILL_carbon = "카본", FILL_pixel = "픽셀",
+	FILL_lava = "용암", FILL_waves = "파도", FILL_honey = "벌집", FILL_wood = "나무", FILL_marble = "대리석", FILL_bricks = "벽돌", FILL_circuit = "회로", FILL_zigzag = "지그재그", FILL_dots = "물방울", FILL_nebula = "은하",
 	SHEEN = "위쪽 광택", SPARK = "끝부분 빛",
 
 	BORDER = "테두리", THICKNESS = "두께", COLOR = "색상", SHADOW = "그림자", STRENGTH = "강도", MOVE_Y = "위 또는 아래", GLOW = "빛",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "내 이미지 사용", OWN_EMPTY = "아직 이미지가 없습니다. GifStrike 애드온의 GIF도 여기에 나타납니다.", NONE_OWN = "없음", OWN_SHARE = "공유 코드에는 내 이미지가 들어 있지 않습니다. 친구에게는 단순한 재질로 보입니다.",
 	FIT = "바에 맞추기", FIT_tile = "나란히", FIT_cover = "자르기", FIT_stretch = "늘이기", FIT_POS = "이미지 위치",
 	MOVE_none = "없음", MOVE_bob = "떠다니기", MOVE_breathe = "숨쉬기", MOVE_wiggle = "흔들리기", MOVE_spin = "돌기", MOVE_jump = "뛰기",
+	MOVE_swing = "그네 타기", MOVE_flip = "뒤집기", MOVE_dance = "춤추기", MOVE_circle = "맴돌기", MOVE_heartbeat = "심장 박동", MOVE_shake = "떨기",
 
 	MOTION = "바", FLOW = "흐르는 재질", SHINE = "지나가는 빛", PULSE = "깜박이는 빛", RAINBOW = "무지개", PARTICLES = "입자",
+	ORBIT = "테두리를 도는 빛", TRAIL = "끝에서 튀는 불꽃", FLICKER = "일렁이는 빛", QUESTPULSE = "깜박이는 퀘스트",
 	PARTICLE_none = "없음", PARTICLE_bubble = "거품", PARTICLE_dot = "불씨", PARTICLE_spark4 = "반짝임", PARTICLE_star = "별", PARTICLE_heart = "하트", PARTICLE_snow = "눈", PARTICLE_leaf = "잎",
+	PARTICLE_petal = "꽃잎", PARTICLE_flame = "불꽃", PARTICLE_rain = "비", PARTICLE_note = "음표", PARTICLE_confetti = "색종이", PARTICLE_bat = "박쥐", PARTICLE_rune = "룬", PARTICLE_smoke = "연기",
 	AMOUNT = "양", SPEED = "속도", EVENTS = "경험치를 얻을 때", GAINTEXT = "바 위에 획득량 표시", GAINFLASH = "번쩍이기", LEVELBURST = "레벨 업 불꽃놀이",
 
 	WHAT = "표시 또는 숨기기", NO_PLACE = "아홉 자리가 모두 찼습니다. 먼저 한 곳을 \"표시 안 함\"으로 바꾸세요.",

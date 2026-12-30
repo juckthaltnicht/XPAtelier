@@ -16,6 +16,7 @@ ns.L = {
 	HINT_themes = "A theme changes the look. Your size and texts stay as they are.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Classic", THEME_minimal = "Minimal", THEME_dragon = "Dragonfire", THEME_frost = "Frost", THEME_slime = "Slime", THEME_royal = "Royal", THEME_neon = "Neon", THEME_storm = "Storm", THEME_night = "Starry night", THEME_candy = "Candy", THEME_forest = "Forest", THEME_shadow = "Shadow", THEME_engine = "Workshop", THEME_arcade = "Arcade", THEME_rainbow = "Rainbow",
+	THEME_lava = "Volcano", THEME_ocean = "Ocean", THEME_sakura = "Cherry blossom", THEME_halloween = "Halloween", THEME_honey = "Honey", THEME_galaxy = "Galaxy", THEME_cyber = "Circuit", THEME_treasure = "Pirate treasure", THEME_wolf = "Wolf pack", THEME_castle = "Castle", THEME_arcane = "Arcane", THEME_unicorn = "Unicorn", THEME_party = "Party", THEME_alien = "Invasion", THEME_desert = "Desert", THEME_winter = "Winter feast",
 
 	SHAPE = "Shape", SHAPE_square = "Square", SHAPE_round = "Rounded", SHAPE_cut = "Cut", SHAPE_scoop = "Scooped", SHAPE_point = "Pointed",
 	SIZE = "Size", ROUNDING = "Strength of the shape", WIDTH = "Width", HEIGHT = "Height", TICKS = "Divide into sections",
@@ -23,6 +24,7 @@ ns.L = {
 	PALETTES = "Color sets", OWN_COLORS = "Your own colors", FILL1 = "Experience, start", FILL2 = "Experience, end", QUEST = "Completed quests", RESTED = "Rested", BG = "Background", TEXTCOLOR = "Text", OPACITY = "Opacity", CLASSCOLOR = "Use my class color",
 
 	MATERIAL = "Material", FILL_flat = "Plain", FILL_smooth = "Soft", FILL_gloss = "Gloss", FILL_glass = "Glass", FILL_satin = "Satin", FILL_metal = "Metal", FILL_liquid = "Liquid", FILL_clouds = "Mist", FILL_stars = "Stars", FILL_plasma = "Lightning", FILL_crystal = "Crystal", FILL_scales = "Dragon scales", FILL_stripes = "Stripes", FILL_carbon = "Carbon", FILL_pixel = "Pixels",
+	FILL_lava = "Lava", FILL_waves = "Waves", FILL_honey = "Honeycomb", FILL_wood = "Wood", FILL_marble = "Marble", FILL_bricks = "Bricks", FILL_circuit = "Circuit", FILL_zigzag = "Zigzag", FILL_dots = "Dots", FILL_nebula = "Galaxy",
 	SHEEN = "Shine on top", SPARK = "Light at the tip",
 
 	BORDER = "Border", THICKNESS = "Thickness", COLOR = "Color", SHADOW = "Shadow", STRENGTH = "Strength", MOVE_Y = "Up or down", GLOW = "Glow",
@@ -37,9 +39,12 @@ ns.L = {
 	OWN_PICK = "Use your pictures", OWN_EMPTY = "No pictures yet. GIFs from the add-on GifStrike show up here as well.", NONE_OWN = "None", OWN_SHARE = "Share codes do not contain your pictures. Friends see a plain material instead.",
 	FIT = "Fit into the bar", FIT_tile = "Side by side", FIT_cover = "Cut to size", FIT_stretch = "Stretched", FIT_POS = "Part of the picture",
 	MOVE_none = "None", MOVE_bob = "Float", MOVE_breathe = "Breathe", MOVE_wiggle = "Sway", MOVE_spin = "Spin", MOVE_jump = "Jump",
+	MOVE_swing = "Swing", MOVE_flip = "Turn over", MOVE_dance = "Dance", MOVE_circle = "Circle", MOVE_heartbeat = "Heartbeat", MOVE_shake = "Shiver",
 
 	MOTION = "The bar", FLOW = "Moving material", SHINE = "Light passing over", PULSE = "Pulsing glow", RAINBOW = "Rainbow", PARTICLES = "Particles",
+	ORBIT = "Light around the edge", TRAIL = "Sparks at the end", FLICKER = "Flickering glow", QUESTPULSE = "Pulsing quests",
 	PARTICLE_none = "None", PARTICLE_bubble = "Bubbles", PARTICLE_dot = "Embers", PARTICLE_spark4 = "Sparkles", PARTICLE_star = "Stars", PARTICLE_heart = "Hearts", PARTICLE_snow = "Snow", PARTICLE_leaf = "Leaves",
+	PARTICLE_petal = "Petals", PARTICLE_flame = "Flames", PARTICLE_rain = "Rain", PARTICLE_note = "Notes", PARTICLE_confetti = "Confetti", PARTICLE_bat = "Bats", PARTICLE_rune = "Runes", PARTICLE_smoke = "Smoke",
 	AMOUNT = "Amount", SPEED = "Speed", EVENTS = "When you gain experience", GAINTEXT = "Show the amount above the bar", GAINFLASH = "Light up", LEVELBURST = "Fireworks at a new level",
 
 	WHAT = "Show or hide", NO_PLACE = "All nine places are taken. Set one of them to \"Nothing\" first.",

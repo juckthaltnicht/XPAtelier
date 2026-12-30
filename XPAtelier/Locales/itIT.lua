@@ -15,6 +15,7 @@ local L = {
 	HINT_themes = "Un tema cambia l'aspetto. Le tue dimensioni e i tuoi testi restano come sono.",
 
 	THEME_aurora = "Aurora", THEME_classic = "Classico", THEME_minimal = "Minimale", THEME_dragon = "Fuoco di drago", THEME_frost = "Gelo", THEME_slime = "Melma", THEME_royal = "Reale", THEME_neon = "Neon", THEME_storm = "Tempesta", THEME_night = "Notte stellata", THEME_candy = "Caramella", THEME_forest = "Foresta", THEME_shadow = "Ombra", THEME_engine = "Officina", THEME_arcade = "Arcade", THEME_rainbow = "Arcobaleno",
+	THEME_lava = "Vulcano", THEME_ocean = "Oceano", THEME_sakura = "Ciliegio", THEME_halloween = "Halloween", THEME_honey = "Miele", THEME_galaxy = "Galassia", THEME_cyber = "Circuito", THEME_treasure = "Tesoro pirata", THEME_wolf = "Branco", THEME_castle = "Castello", THEME_arcane = "Arcano", THEME_unicorn = "Unicorno", THEME_party = "Festa", THEME_alien = "Invasione", THEME_desert = "Deserto", THEME_winter = "Inverno",
 
 	SHAPE = "Forma", SHAPE_square = "Squadrata", SHAPE_round = "Arrotondata", SHAPE_cut = "Tagliata", SHAPE_scoop = "Incavata", SHAPE_point = "A punta",
 	SIZE = "Dimensioni", ROUNDING = "Intensità della forma", WIDTH = "Larghezza", HEIGHT = "Altezza", TICKS = "Dividi in sezioni",
@@ -22,6 +23,7 @@ local L = {
 	PALETTES = "Tavolozze", OWN_COLORS = "I tuoi colori", FILL1 = "Esperienza, inizio", FILL2 = "Esperienza, fine", QUEST = "Missioni completate", RESTED = "Riposo", BG = "Sfondo", TEXTCOLOR = "Testo", OPACITY = "Opacità", CLASSCOLOR = "Usa il colore della mia classe",
 
 	MATERIAL = "Materiale", FILL_flat = "Liscio", FILL_smooth = "Morbido", FILL_gloss = "Lucido", FILL_glass = "Vetro", FILL_satin = "Raso", FILL_metal = "Metallo", FILL_liquid = "Liquido", FILL_clouds = "Nebbia", FILL_stars = "Stelle", FILL_plasma = "Fulmini", FILL_crystal = "Cristallo", FILL_scales = "Scaglie di drago", FILL_stripes = "Strisce", FILL_carbon = "Carbonio", FILL_pixel = "Pixel",
+	FILL_lava = "Lava", FILL_waves = "Onde", FILL_honey = "Favo", FILL_wood = "Legno", FILL_marble = "Marmo", FILL_bricks = "Mattoni", FILL_circuit = "Circuito", FILL_zigzag = "Zigzag", FILL_dots = "Punti", FILL_nebula = "Galassia",
 	SHEEN = "Riflesso in alto", SPARK = "Luce sulla punta",
 
 	BORDER = "Bordo", THICKNESS = "Spessore", COLOR = "Colore", SHADOW = "Ombra", STRENGTH = "Intensità", MOVE_Y = "Su o giù", GLOW = "Bagliore",
@@ -36,9 +38,12 @@ local L = {
 	OWN_PICK = "Usa le tue immagini", OWN_EMPTY = "Ancora nessuna immagine. Anche le GIF dell'add-on GifStrike compaiono qui.", NONE_OWN = "Nessuna", OWN_SHARE = "I codici di condivisione non contengono le tue immagini. Gli amici vedono un materiale semplice.",
 	FIT = "Adatta alla barra", FIT_tile = "Affiancata", FIT_cover = "Ritaglia", FIT_stretch = "Allunga", FIT_POS = "Parte dell'immagine",
 	MOVE_none = "Nessuno", MOVE_bob = "Fluttua", MOVE_breathe = "Respira", MOVE_wiggle = "Oscilla", MOVE_spin = "Ruota", MOVE_jump = "Salta",
+	MOVE_swing = "Dondola", MOVE_flip = "Capovolgi", MOVE_dance = "Balla", MOVE_circle = "Gira in tondo", MOVE_heartbeat = "Battito", MOVE_shake = "Trema",
 
 	MOTION = "La barra", FLOW = "Materiale in movimento", SHINE = "Luce che passa", PULSE = "Bagliore pulsante", RAINBOW = "Arcobaleno", PARTICLES = "Particelle",
+	ORBIT = "Luce lungo il bordo", TRAIL = "Scintille alla fine", FLICKER = "Bagliore tremolante", QUESTPULSE = "Missioni pulsanti",
 	PARTICLE_none = "Nessuna", PARTICLE_bubble = "Bolle", PARTICLE_dot = "Braci", PARTICLE_spark4 = "Scintille", PARTICLE_star = "Stelle", PARTICLE_heart = "Cuori", PARTICLE_snow = "Neve", PARTICLE_leaf = "Foglie",
+	PARTICLE_petal = "Petali", PARTICLE_flame = "Fiamme", PARTICLE_rain = "Pioggia", PARTICLE_note = "Note", PARTICLE_confetti = "Coriandoli", PARTICLE_bat = "Pipistrelli", PARTICLE_rune = "Rune", PARTICLE_smoke = "Fumo",
 	AMOUNT = "Quantità", SPEED = "Velocità", EVENTS = "Quando guadagni esperienza", GAINTEXT = "Mostra la quantità sopra la barra", GAINFLASH = "Illumina", LEVELBURST = "Fuochi d'artificio al nuovo livello",
 
 	WHAT = "Mostra o nascondi", NO_PLACE = "Tutti i nove posti sono occupati. Imposta prima uno di essi su \"Niente\".",
